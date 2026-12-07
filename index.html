@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@hist.viktoria · Діагностичний зріз знань НМТ (50 завдань)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            parchment: '#F7F4EC',
+            parchmentDark: '#EFE9DC',
+            card: '#FFFDF9',
+            borderWarm: '#DDD3C0',
+            olive: '#4B5D3E',
+            forest: '#2F3E26',
+            goldMute: '#B58938',
+            terracotta: '#A8523A',
+            ink: '#22261E',
+            muted: '#5F6658',
+          },
+          boxShadow: {
+            soft: '0 8px 28px -6px rgba(47, 62, 38, 0.08), 0 2px 6px -1px rgba(47, 62, 38, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F7F4EC;
+      color: #22261E;
+      font-family: 'Montserrat', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-parchment text-ink antialiased selection:bg-olive/20 selection:text-forest">
+
+  <!-- Верхня панель навігації, таймера та прогресу -->
+  <header class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-borderWarm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Бренд і назва -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-forest text-card flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0 shadow-sm">
+            HV
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-olive">@hist.viktoria</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-parchmentDark text-forest border border-borderWarm">
+                Формат НМТ · Без підказок
+              </span>
+            </div>
+            <h1 class="text-sm sm:text-base font-bold text-forest truncate">
+              Діагностичний зріз знань НМТ (50 завдань)
+            </h1>
+          </div>
+        </div>
+
+        <!-- Таймер та керування для викладача (активні після старту тесту) -->
+        <div id="header-timer-controls" class="hidden items-center gap-2 sm:gap-3">
+          <div id="timer-box" class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-card border border-borderWarm shadow-sm">
+            <svg class="w-4 h-4 text-olive shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+            </svg>
+            <span id="timer-display" class="font-bold text-sm sm:text-base tabular-nums text-forest">60:00</span>
+          </div>
+
+          <button
+            id="btn-pause-timer"
+            type="button"
+            onclick="toggleTimer()"
+            class="px-3 py-2 rounded-2xl text-xs font-semibold bg-card hover:bg-parchmentDark text-forest border border-borderWarm transition cursor-pointer"
+            title="Пауза або продовження таймера"
+          >
+            Пауза
+          </button>
+
+          <button
+            id="btn-reset-timer"
+            type="button"
+            onclick="resetTimer()"
+            class="px-3 py-2 rounded-2xl text-xs font-semibold bg-card hover:bg-parchmentDark text-muted hover:text-forest border border-borderWarm transition cursor-pointer"
+            title="Скинути таймер на 60:00"
+          >
+            Скинути
+          </button>
+        </div>
+      </div>
+
+      <!-- Прогрес-бар (відображається під час тесту) -->
+      <div id="header-progress-wrap" class="hidden mt-3 flex items-center gap-3">
+        <div class="flex-1 h-2.5 rounded-full bg-parchmentDark overflow-hidden border border-borderWarm/70">
+          <div id="progress-bar" class="h-full bg-olive transition-all duration-300 rounded-full" style="width: 0%;"></div>
+        </div>
+        <span id="progress-text" class="text-xs font-semibold text-forest tabular-nums shrink-0">
+          Виконано: 0 / 50
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основний контейнер -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ГОЛОВНИЙ СТАРТОВИЙ ЕКРАН (до початку відліку часу) -->
+    <section id="welcome-screen" class="max-w-4xl mx-auto my-2 sm:my-6 rounded-3xl bg-card border border-borderWarm p-6 sm:p-10 shadow-soft space-y-7">
+      <div class="space-y-3 border-b border-borderWarm pb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-olive/10 text-olive text-xs font-bold uppercase tracking-wider">
+          <span>@hist.viktoria</span>
+          <span>·</span>
+          <span>Діагностичний тренажер НМТ</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-forest leading-tight">
+          Контрольний зріз знань з історії України за 5 темами
+        </h2>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Цей тест створений для обʼєктивної перевірки знань перед НМТ: без підказок, у реальній структурі іспиту та з подальшою детальною аналітикою по кожній темі й навичці.
+        </p>
+      </div>
+
+      <!-- Ключові параметри зрізу -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <div class="p-4 rounded-2xl bg-parchment/80 border border-borderWarm">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Обсяг тесту</div>
+          <div class="text-xl font-extrabold text-forest mt-1">50 завдань</div>
+          <div class="text-xs text-muted mt-0.5">по 10 завдань на кожну тему</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-parchment/80 border border-borderWarm">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Регламент часу</div>
+          <div class="text-xl font-extrabold text-forest mt-1">60 хвилин</div>
+          <div class="text-xs text-muted mt-0.5">таймер стартує після натискання кнопки</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-parchment/80 border border-borderWarm">
+          <div class="text-xs font-bold uppercase tracking-wider text-muted">Оцінювання</div>
+          <div class="text-xl font-extrabold text-forest mt-1">60 балів</div>
+          <div class="text-xs text-muted mt-0.5">переведення у шкалу 100–200 НМТ</div>
+        </div>
+      </div>
+
+      <!-- Охоплення 5 тем -->
+      <div class="space-y-2.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-olive">Теми, що перевіряються у зрізі:</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+          <div class="p-3 rounded-2xl bg-parchment/50 border border-borderWarm flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-forest text-card font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+            <span class="font-semibold text-ink">Вступ до історії України. Первісна доба</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-parchment/50 border border-borderWarm flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-forest text-card font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+            <span class="font-semibold text-ink">Стародавня історія України</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-parchment/50 border border-borderWarm flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-forest text-card font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+            <span class="font-semibold text-ink">Русь-Україна (Київська держава)</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-parchment/50 border border-borderWarm flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-forest text-card font-extrabold text-xs flex items-center justify-center shrink-0">4</span>
+            <span class="font-semibold text-ink">Королівство Руське. Монгольська навала</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-parchment/50 border border-borderWarm flex items-center gap-2.5 md:col-span-2">
+            <span class="w-6 h-6 rounded-lg bg-forest text-card font-extrabold text-xs flex items-center justify-center shrink-0">5</span>
+            <span class="font-semibold text-ink">Руські удільні князівства в складі іноземних держав</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Поле імені учня та старт -->
+      <div class="pt-2 border-t border-borderWarm flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4">
+        <div class="flex-1">
+          <label for="student-name-input" class="block text-xs font-bold uppercase tracking-wider text-forest mb-1.5">
+            Імʼя та прізвище учня (для аналітичного звіту)
+          </label>
+          <input
+            id="student-name-input"
+            type="text"
+            placeholder="Наприклад: Олена Коваленко"
+            class="w-full px-4 py-3 rounded-2xl bg-parchment border border-borderWarm text-sm font-medium text-ink placeholder:text-muted/60 focus:outline-none focus:border-olive"
+          />
+        </div>
+
+        <button
+          id="btn-start-diagnostic"
+          type="button"
+          onclick="startDiagnostic()"
+          class="px-7 py-3.5 rounded-2xl bg-forest hover:bg-olive text-card font-extrabold text-sm sm:text-base transition shadow-sm cursor-pointer shrink-0"
+        >
+          Розпочати зріз знань →
+        </button>
+      </div>
+    </section>
+
+    <!-- РОБОЧИЙ ПРОСТІР ТЕСТУ (прихований до натискання «Розпочати») -->
+    <div id="test-workspace" class="hidden">
+
+      <!-- Фільтр по темах та швидка карта питань -->
+      <section class="mb-6 rounded-3xl bg-card border border-borderWarm p-4 sm:p-5 shadow-soft">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-olive">Навігація по темах</span>
+          <span class="text-xs text-muted">Натисніть на номер завдання, щоб швидко перейти до нього</span>
+        </div>
+
+        <!-- Вкладки тем -->
+        <div id="topic-tabs" class="flex flex-wrap gap-2 mb-4"></div>
+
+        <!-- Сітка швидкого переходу до 50 питань -->
+        <div id="question-navigator" class="grid grid-cols-10 gap-1.5"></div>
+      </section>
+
+      <!-- Сповіщення (заміна alert/confirm) -->
+      <div id="notice-box" class="hidden mb-6 rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-4">
+        <span id="notice-text"></span>
+        <button type="button" onclick="hideNotice()" class="text-xs font-bold underline cursor-pointer shrink-0">Закрити</button>
+      </div>
+
+      <!-- Блок звіту та аналізу після завершення -->
+      <section id="results-section" class="hidden mb-8 space-y-6"></section>
+
+      <!-- Контейнер усіх 50 завдань -->
+      <section id="questions-container" class="space-y-5"></section>
+
+      <!-- Нижня панель завершення тесту -->
+      <div class="mt-8 rounded-3xl bg-card border border-borderWarm p-5 sm:p-6 shadow-soft flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="text-base font-bold text-forest">Готові підбити підсумки зрізу?</h3>
+          <p id="bottom-status-text" class="text-xs sm:text-sm text-muted mt-0.5">
+            Перевірте заповненість відповідей та натисніть кнопку, щоб отримати детальний аналіз по темах і типах завдань.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+          <button
+            type="button"
+            onclick="resetAllAnswers()"
+            class="px-4 py-3 rounded-2xl bg-parchmentDark hover:bg-borderWarm/70 text-forest font-semibold text-sm border border-borderWarm transition cursor-pointer"
+          >
+            Очистити відповіді
+          </button>
+          <button
+            id="btn-submit-bottom"
+            type="button"
+            onclick="submitDiagnostic(false)"
+            class="px-6 py-3 rounded-2xl bg-olive hover:bg-forest text-card font-bold text-sm transition shadow-sm cursor-pointer"
+          >
+            Завершити зріз і переглянути аналіз
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Футер -->
+  <footer class="border-t border-borderWarm bg-parchmentDark/60 py-5 px-4 text-center text-xs text-muted">
+    <p class="font-semibold text-forest">@hist.viktoria · Підготовка до НМТ з історії України</p>
+    <p class="mt-1">Діагностичний зріз знань · 50 завдань · 5 тем</p>
+  </footer>
+
+  <script>
+    const TOPICS = [
+      { id: 1, title: 'Тема 1. Вступ до історії України. Первісна доба', short: 'Тема 1 · Вступ і первісність' },
+      { id: 2, title: 'Тема 2. Стародавня історія України (бронза, кочовики, античність, словʼяни)', short: 'Тема 2 · Стародавня' },
+      { id: 3, title: 'Тема 3. Русь-Україна (Київська держава)', short: 'Тема 3 · Русь-Україна' },
+      { id: 4, title: 'Тема 4. Королівство Руське. Монгольська навала', short: 'Тема 4 · Галицько-Волинська' },
+      { id: 5, title: 'Тема 5. Руські удільні князівства в складі іноземних держав', short: 'Тема 5 · Удільні князівства' },
+    ];
+
+    const customVisualData = {};
+
+    const REAL_VISUAL_SOURCES = {
+      hryvnia: {
+        alt: 'Ілюстрація до завдання №21',
+        urls: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D0%B3%D1%80%D0%B8%D0%B2%D0%BD%D1%8F.jpg?width=720',
+          'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D0%B3%D1%80%D0%B8%D0%B2%D0%BD%D1%8F.jpg/800px-%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D0%B3%D1%80%D0%B8%D0%B2%D0%BD%D1%8F.jpg',
+          'image_571642.png',
+        ],
+      },
+      volodymyrCoin: {
+        alt: 'Ілюстрація до завдання №22',
+        urls: [
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Srebrenik_1.jpg?width=720',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Coin_of_Vladimir_the_Great.JPG?width=720',
+          'https://upload.wikimedia.org/wikipedia/commons/4/45/Srebrenik_1.jpg',
+          'image_571a23.png',
+        ],
+      },
+      orshaStamp: {
+        alt: 'Ілюстрація до завдання №41',
+        urls: [
+          'image_ba3447.jpg',
+          './image_ba3447.jpg',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/StampUkraine2005orsha70kop.jpg?width=720',
+          'https://upload.wikimedia.org/wikipedia/commons/9/9f/StampUkraine2005orsha70kop.jpg',
+        ],
+      },
+    };
+
+    function handleVisualImgError(imgEl) {
+      let candidates = [];
+      try {
+        candidates = JSON.parse(imgEl.dataset.fallbacks || '[]');
+      } catch (e) {
+        candidates = [];
+      }
+      const nextIdx = Number(imgEl.dataset.tryIdx || '0');
+      if (nextIdx < candidates.length) {
+        imgEl.dataset.tryIdx = String(nextIdx + 1);
+        imgEl.src = candidates[nextIdx];
+      } else {
+        imgEl.style.display = 'none';
+        const fallbackBox = imgEl.parentElement.querySelector('.visual-fallback-box');
+        if (fallbackBox) {
+          fallbackBox.classList.remove('hidden');
+          fallbackBox.classList.add('flex');
+        }
+      }
+    }
+
+    function uploadCustomVisual(event, key) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        customVisualData[key] = e.target.result;
+        const targetId = key === 'hryvnia' ? 21 : key === 'volodymyrCoin' ? 22 : 41;
+        refreshAfterAnswer(targetId);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function getVisualHtml(key) {
+      const config = REAL_VISUAL_SOURCES[key];
+      if (!config) return '';
+
+      if (customVisualData[key]) {
+        return `
+          <figure class="my-4 p-4 rounded-2xl bg-parchment/80 border border-borderWarm flex flex-col items-center gap-2">
+            <img
+              src="${customVisualData[key]}"
+              alt="${escapeHtml(config.alt)}"
+              class="max-h-72 w-auto max-w-full object-contain rounded-xl shadow-sm bg-card"
+            />
+            <label class="px-3 py-1 rounded-xl bg-card hover:bg-parchmentDark text-muted hover:text-forest text-[11px] font-semibold border border-borderWarm cursor-pointer transition">
+              Замінити фото
+              <input type="file" accept="image/*" class="hidden" onchange="uploadCustomVisual(event, '${key}')" />
+            </label>
+          </figure>
+        `;
+      }
+
+      const [primaryUrl, ...fallbackUrls] = config.urls;
+      const fallbacksJson = JSON.stringify(fallbackUrls).replace(/'/g, '&#39;');
+
+      return `
+        <figure class="my-4 p-4 sm:p-5 rounded-2xl bg-parchment/80 border border-borderWarm flex flex-col items-center gap-3">
+          <div class="w-full flex items-center justify-center bg-card/90 rounded-2xl p-3 border border-borderWarm/70">
+            <img
+              src="${primaryUrl}"
+              data-fallbacks='${fallbacksJson}'
+              data-try-idx="0"
+              alt="${escapeHtml(config.alt)}"
+              referrerpolicy="no-referrer"
+              loading="lazy"
+              class="max-h-72 w-auto max-w-full object-contain rounded-xl shadow-sm"
+              onerror="handleVisualImgError(this)"
+            />
+            <div class="visual-fallback-box hidden flex-col items-center justify-center text-center p-6 gap-2 text-xs text-muted">
+              <span class="font-bold text-forest">Не вдалося завантажити фото</span>
+              <span>Оберіть зображення з компʼютера кнопкою нижче.</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-end w-full text-xs">
+            <label class="px-3 py-1.5 rounded-xl bg-card hover:bg-parchmentDark text-forest text-[11px] font-semibold border border-borderWarm cursor-pointer transition shrink-0">
+              Завантажити фото
+              <input type="file" accept="image/*" class="hidden" onchange="uploadCustomVisual(event, '${key}')" />
+            </label>
+          </div>
+        </figure>
+      `;
+    }
+
+    const QUESTIONS = [
+      // ==================== ТЕМА 1 (1–10) ====================
+      {
+        id: 1,
+        topicId: 1,
+        type: 'single',
+        skill: 'Поняття',
+        text: 'Що з наведеного є точним визначенням поняття «археологічна культура»?',
+        options: [
+          { key: 'А', label: 'Археологічні знахідки, що свідчать виключно про наявність у первісних людей релігійних вірувань.' },
+          { key: 'Б', label: 'Сукупність археологічних памʼяток, що належать до одного часу, поширені в певній місцевості та мають спільні локальні особливості.' },
+          { key: 'В', label: 'Науково обґрунтовані правила проведення польових розкопок і консервації знахідок.' },
+          { key: 'Г', label: 'Спеціальна історична дисципліна, що досліджує давні написи на камені, металі та глині.' },
+        ],
+        correct: 'Б',
+        explanation: 'Археологічна культура — це комплекс подібних за типом памʼяток (житла, кераміка, поховальний обряд), обмежений певним часом і територією.',
+        repeatTip: 'Поняття «археологічна культура» та відмінність між типом джерел і спеціальними історичними дисциплінами.',
+      },
+      {
+        id: 2,
+        topicId: 1,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'На якому етапі розвитку первісного суспільства на українських землях уперше зʼявляються наскельні малюнки, різьблені орнаменти на кістці та перші прикраси?',
+        options: [
+          { key: 'А', label: 'палеоліту' },
+          { key: 'Б', label: 'мезоліту' },
+          { key: 'В', label: 'неоліту' },
+          { key: 'Г', label: 'енеоліту' },
+        ],
+        correct: 'А',
+        explanation: 'Зародження первісного мистецтва (петрогліфи, різьблення на бивнях мамонта, прикраси) припадає на пізній палеоліт (поява кроманьйонця).',
+        repeatTip: 'Хронологія камʼяного віку: палеоліт (мистецтво, вогонь, кроманьйонець) vs мезоліт (лук і стріли) vs неоліт (кераміка).',
+      },
+      {
+        id: 3,
+        topicId: 1,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'Чим було зумовлене винайдення первісною людиною лука та стріл у добу мезоліту?',
+        options: [
+          { key: 'А', label: 'початком виплавлення металів і появою бронзових наконечників' },
+          { key: 'Б', label: 'відкриттям перших законів механіки та ремісничою спеціалізацією' },
+          { key: 'В', label: 'змінами природно-кліматичних умов (таненням льодовика та зникненням великих стадних тварин)' },
+          { key: 'Г', label: 'переходом від привласнювального господарства до орного землеробства' },
+        ],
+        correct: 'В',
+        explanation: 'Після відступу льодовика мамонти вимерли, зʼявилася дрібна швидка дичина — полювання на неї вимагало далекобійної зброї (лука і стріл).',
+        repeatTip: 'Причинно-наслідкові звʼязки в добу мезоліту (зміна клімату → винахід лука і стріл, приручення собаки).',
+      },
+      {
+        id: 4,
+        topicId: 1,
+        type: 'single',
+        skill: 'Поняття',
+        text: 'У чому полягає головна сутність «неолітичної революції»?',
+        options: [
+          { key: 'А', label: 'загостренні кризи мисливського господарства та заміні родової общини сусідською' },
+          { key: 'Б', label: 'переході людини від привласнювальних форм господарювання (збиральництва й полювання) до відтворювальних (землеробства й скотарства)' },
+          { key: 'В', label: 'відокремленні ремесла від землеробства та виникненні перших міст-полісів' },
+          { key: 'Г', label: 'освоєнні виплавлення заліза та початку кочового скотарства у степах' },
+        ],
+        correct: 'Б',
+        explanation: 'Неолітична революція — це перехід від привласнення готових дарів природи до їх самостійного відтворення (землеробство і скотарство).',
+        repeatTip: 'Сутність «неолітичної революції» та її основні винаходи (кераміка, ткацтво, свердління каменю).',
+      },
+      {
+        id: 5,
+        topicId: 1,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'Освоєння першого металу — міді — та розквіт землеробсько-скотарської трипільської культури на теренах України припадають на епоху',
+        options: [
+          { key: 'А', label: 'палеоліту' },
+          { key: 'Б', label: 'мезоліту' },
+          { key: 'В', label: 'неоліту' },
+          { key: 'Г', label: 'енеоліту' },
+        ],
+        correct: 'Г',
+        explanation: 'Енеоліт (мідно-камʼяний вік, IV–III тис. до н. е.) — час появи мідних виробів і розквіту трипільської культури.',
+        repeatTip: 'Періодизація: енеоліт (мідь, трипільська культура) та бронзовий вік.',
+      },
+      {
+        id: 6,
+        topicId: 1,
+        type: 'single',
+        skill: 'Дати',
+        text: 'У якому столітті та якій половині століття відбулося хрещення Русі?',
+        options: [
+          { key: 'А', label: 'у першій половині IX ст.' },
+          { key: 'Б', label: 'у другій половині IX ст.' },
+          { key: 'В', label: 'у першій половині X ст.' },
+          { key: 'Г', label: 'у другій половині X ст.' },
+        ],
+        correct: 'Г',
+        explanation: 'Хрещення Русі відбулося у 988 році — це друге пʼятдесятиріччя X століття, тобто друга половина X ст.',
+        repeatTip: 'Алгоритм переведення років у століття та половини століть.',
+      },
+      {
+        id: 7,
+        topicId: 1,
+        type: 'matching',
+        skill: 'Поняття',
+        text: 'Установіть відповідність між періодом первісної історії та визначальним здобутком людства.',
+        left: [
+          { key: '1', label: 'палеоліт' },
+          { key: '2', label: 'мезоліт' },
+          { key: '3', label: 'неоліт' },
+          { key: '4', label: 'енеоліт' },
+        ],
+        right: [
+          { key: 'А', label: 'поява першого керамічного посуду, ткацтва та перехід до відтворювального господарства' },
+          { key: 'Б', label: 'винайдення лука та стріл, приручення собаки, поява мікролітів' },
+          { key: 'В', label: 'оволодіння вогнем, поява кроманьйонця, зародження релігійних уявлень та мистецтва' },
+          { key: 'Г', label: 'використання перших металевих знарядь (міді) поряд із камʼяними, протоміста трипільців' },
+          { key: 'Д', label: 'створення першого штучного сплаву — бронзи та остаточне відокремлення скотарства від землеробства' },
+        ],
+        correct: { '1': 'В', '2': 'Б', '3': 'А', '4': 'Г' },
+        explanation: '1-В (палеоліт — вогонь, кроманьйонець), 2-Б (мезоліт — лук і стріли), 3-А (неоліт — кераміка, відтворювальне господарство), 4-Г (енеоліт — мідь).',
+        repeatTip: 'Чітке розмежування здобутків палеоліту, мезоліту, неоліту, енеоліту та бронзового віку.',
+      },
+      {
+        id: 8,
+        topicId: 1,
+        type: 'matching',
+        skill: 'Поняття',
+        text: 'Установіть відповідність між спеціальною історичною дисципліною та обʼєктом її дослідження.',
+        left: [
+          { key: '1', label: 'сфрагістика' },
+          { key: '2', label: 'нумізматика' },
+          { key: '3', label: 'етнографія' },
+          { key: '4', label: 'топоніміка' },
+        ],
+        right: [
+          { key: 'А', label: 'походження та історія власних географічних назв (річок, міст, урочищ)' },
+          { key: 'Б', label: 'побут, звичаї, традиційна культура та матеріальне життя народів' },
+          { key: 'В', label: 'давні монети, грошовий обіг і монетні системи' },
+          { key: 'Г', label: 'печатки та їхні відбитки на документах як історичні джерела' },
+          { key: 'Д', label: 'герби держав, земель, міст та окремих шляхетських родів' },
+        ],
+        correct: { '1': 'Г', '2': 'В', '3': 'Б', '4': 'А' },
+        explanation: '1-Г (сфрагістика — печатки), 2-В (нумізматика — монети), 3-Б (етнографія — побут і звичаї народів), 4-А (топоніміка — географічні назви).',
+        repeatTip: 'Спеціальні історичні дисципліни (особливо сфрагістика, геральдика, палеографія, топоніміка).',
+      },
+      {
+        id: 9,
+        topicId: 1,
+        type: 'sequence',
+        skill: 'Послідовність',
+        text: 'Установіть послідовність появ і здобутків людства від найдавнішого до пізнішого.',
+        items: [
+          { key: 'А', label: 'зародження відтворювального господарства та винайдення гончарства' },
+          { key: 'Б', label: 'заселення території України пітекантропами (найдавніша стоянка на Закарпатті)' },
+          { key: 'В', label: 'розквіт трипільської культури в межиріччі Дністра та Дніпра' },
+          { key: 'Г', label: 'винайдення лука та стріл, поширення мікролітичної техніки' },
+        ],
+        correct: ['Б', 'Г', 'А', 'В'],
+        explanation: 'Б (ранній палеоліт, ~1 млн років тому) → Г (мезоліт) → А (неоліт) → В (енеоліт).',
+        repeatTip: 'Хронологія найдавніших стоянок і переходів між періодами первісної історії.',
+      },
+      {
+        id: 10,
+        topicId: 1,
+        type: 'multi3',
+        skill: 'Історичні події',
+        text: 'Укажіть ТРИ характерні ознаки розвитку трипільської археологічної культури (IV–III тис. до н. е.).',
+        options: [
+          { key: '1', label: 'виготовлення керамічного посуду зі складним спірально-хвилястим розписом' },
+          { key: '2', label: 'панування кочового скотарства та спорудження високих царських курганів' },
+          { key: '3', label: 'осілий спосіб життя та зведення великих поселень-протоміст із двоповерховими житлами' },
+          { key: '4', label: 'використання мідних знарядь праці та прикрас поряд із камʼяними' },
+          { key: '5', label: 'масове виробництво залізної зброї та кінського спорядження' },
+          { key: '6', label: 'карбування власної срібної монети за античним зразком' },
+          { key: '7', label: 'створення писемного кодексу законів для регулювання торгівлі' },
+        ],
+        correct: ['1', '3', '4'],
+        explanation: 'Для трипільців характерні: розписна кераміка (1), осілість і протоміста з двоповерховими глинобитними житлами (3), поєднання мідних і камʼяних знарядь у добу енеоліту (4).',
+        repeatTip: 'Особливості трипільської культури (період енеоліту, відсутність заліза, курганів і писемності).',
+      },
+
+      // ==================== ТЕМА 2 (11–20) ====================
+      {
+        id: 11,
+        topicId: 2,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'Яка важлива соціально-економічна зміна відбулася на українських землях за доби бронзи (ІІ тис. до н. е.)?',
+        options: [
+          { key: 'А', label: 'перший великий суспільний поділ праці — відокремлення скотарства від землеробства' },
+          { key: 'Б', label: 'поява перших писемних державних утворень у Середньому Подніпровʼї' },
+          { key: 'В', label: 'заснування давньогрецьких міст-держав на узбережжі Чорного моря' },
+          { key: 'Г', label: 'завершення процесу Великого розселення словʼян' },
+        ],
+        correct: 'А',
+        explanation: 'У бронзовому віці відбувся перший суспільний поділ праці: степові племена перейшли до скотарства, а лісостепові залишилися землеробами.',
+        repeatTip: 'Бронзовий вік: винайдення першого штучного сплаву (мідь + олово), перший суспільний поділ праці, курганні культури.',
+      },
+      {
+        id: 12,
+        topicId: 2,
+        type: 'single',
+        skill: 'Персоналії',
+        text: 'Який кочовий іраномовний народ першим на теренах України опанував виплавлення заліза, сформував важкоозброєну кінноту й був згаданий Гомером в «Одіссеї»?',
+        options: [
+          { key: 'А', label: 'кіммерійці' },
+          { key: 'Б', label: 'сармати' },
+          { key: 'В', label: 'готи' },
+          { key: 'Г', label: 'гуни' },
+        ],
+        correct: 'А',
+        explanation: 'Кіммерійці (IX–VII ст. до н. е.) — перші відомі за писемними джерелами кочовики Північного Причорноморʼя, носії культури раннього залізного віку.',
+        repeatTip: 'Кіммерійці: хронологічні межі (IX–VII ст. до н. е.), перші кочовики, залізні мечі, згадки в Гомера та Геродота.',
+      },
+      {
+        id: 13,
+        topicId: 2,
+        type: 'single',
+        skill: 'Цитати',
+        text: 'Про який народ ідеться в уривку античного автора: «Вони не мають ні міст, ні укріплень, усі вони кінні лучники, які живуть у кибитках... У 513 р. до н. е. застосували тактику випаленої землі проти війська перського царя Дарія І»?',
+        options: [
+          { key: 'А', label: 'кіммерійців' },
+          { key: 'Б', label: 'скіфів' },
+          { key: 'В', label: 'сарматів' },
+          { key: 'Г', label: 'антів' },
+        ],
+        correct: 'Б',
+        explanation: 'Опис Геродота стосується скіфів, які у 513 р. до н. е. перемогли перського царя Дарія І.',
+        repeatTip: 'Скіфи: війна з Дарієм І, праця Геродота «Історія», Велика Скіфія та кургани.',
+      },
+      {
+        id: 14,
+        topicId: 2,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'У ІІІ ст. до н. е. Велика Скіфія занепала й була витіснена до Криму та пониззя Дніпра внаслідок вторгнення з-за Дону кочових племен',
+        options: [
+          { key: 'А', label: 'кіммерійців' },
+          { key: 'Б', label: 'сарматів' },
+          { key: 'В', label: 'печенігів' },
+          { key: 'Г', label: 'половців' },
+        ],
+        correct: 'Б',
+        explanation: 'У ІІІ ст. до н. е. сармати (роксолани, язиги, алани) витіснили скіфів із причорноморських степів, створивши Малу Скіфію в Криму.',
+        repeatTip: 'Сармати: ІІІ ст. до н. е. — ІІІ ст. н. е., занепад Великої Скіфії, важка панцирна кіннота (катафрактарії), роль жінок-воїнів.',
+      },
+      {
+        id: 15,
+        topicId: 2,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'Яке місто було столицею Боспорського царства — єдиної монархічної держави серед античних центрів Північного Причорноморʼя?',
+        options: [
+          { key: 'А', label: 'Пантікапей' },
+          { key: 'Б', label: 'Херсонес Таврійський' },
+          { key: 'В', label: 'Ольвія' },
+          { key: 'Г', label: 'Тіра' },
+        ],
+        correct: 'А',
+        explanation: 'Більшість античних міст були демократичними або олігархічними полісами-республіками, а Боспорське царство зі столицею в Пантікапеї мало монархічний устрій.',
+        repeatTip: 'Античні міста-держави: Пантікапей (столиця Боспорського царства), Херсонес, Ольвія, Тіра, Фанагорія.',
+      },
+      {
+        id: 16,
+        topicId: 2,
+        type: 'single',
+        skill: 'Цитати',
+        text: 'Про події якого періоду пише візантійський історик VI ст. Іоанн Ефеський: «Тепер словʼяни бушують повсюдно... Вони спустошили та спалили міста й фортеці... і стали панами на землі. Вони осіли на ній панами, як на своїй, без страху...»?',
+        options: [
+          { key: 'А', label: 'періоду грецької колонізації VIII–VI ст. до н. е.' },
+          { key: 'Б', label: 'Великого розселення словʼян у V–VII ст. н. е.' },
+          { key: 'В', label: 'походів князя Святослава на Болгарію в Х ст.' },
+          { key: 'Г', label: 'монгольської навали XIII ст.' },
+        ],
+        correct: 'Б',
+        explanation: 'Масове розселення словʼян (антів і склавинів) на Балкани та землі Візантійської імперії відбувалося в ході Великого розселення словʼян у V–VII ст.',
+        repeatTip: 'Давні словʼяни: племінні обʼєднання венедів, антів, склавинів; поштовх до розселення — гунська навала 375 р.',
+      },
+      {
+        id: 17,
+        topicId: 2,
+        type: 'matching',
+        skill: 'Персоналії',
+        text: 'Установіть відповідність між давнім народом / спільнотою та характерною історичною ознакою.',
+        left: [
+          { key: '1', label: 'кіммерійці' },
+          { key: '2', label: 'сармати' },
+          { key: '3', label: 'античні греки-колоністи' },
+          { key: '4', label: 'анти та склавини' },
+        ],
+        right: [
+          { key: 'А', label: 'заснування полісів на узбережжі Чорного моря, розвиток виноградарства, театру й монетного карбування' },
+          { key: 'Б', label: 'перші кочовики Північного Причорноморʼя раннього залізного віку, що воювали з державами Передньої Азії' },
+          { key: 'В', label: 'ранньословʼянські племінні обʼєднання, що розселилися від Вісли до Дніпра й Дунаю та воювали з Візантією' },
+          { key: 'Г', label: 'кочовики, які в ІІІ ст. до н. е. витіснили скіфів, використовували важкоозброєну кінноту та мали високий статус жінок-воїнів' },
+          { key: 'Д', label: 'будівничі двоповерхових глинобитних жител у лісостеповій зоні доби енеоліту' },
+        ],
+        correct: { '1': 'Б', '2': 'Г', '3': 'А', '4': 'В' },
+        explanation: '1-Б (кіммерійці), 2-Г (сармати), 3-А (греки-колоністи), 4-В (ранні словʼяни — анти та склавини).',
+        repeatTip: 'Порівняльна характеристика кочових народів (кіммерійці, скіфи, сармати) та осілого населення.',
+      },
+      {
+        id: 18,
+        topicId: 2,
+        type: 'matching',
+        skill: 'Поняття',
+        text: 'Установіть відповідність між античним містом-державою / державою Північного Причорноморʼя та сучасним містом або регіоном його розташування.',
+        left: [
+          { key: '1', label: 'Ольвія' },
+          { key: '2', label: 'Херсонес' },
+          { key: '3', label: 'Боспорське царство' },
+          { key: '4', label: 'Тіра' },
+        ],
+        right: [
+          { key: 'А', label: 'сучасний Севастополь (Південно-Західний Крим)' },
+          { key: 'Б', label: 'сучасний Білгород-Дністровський (гирло Дністра)' },
+          { key: 'В', label: 'поблизу сучасного Миколаєва (Бузько-Дніпровський лиман)' },
+          { key: 'Г', label: 'сучасна Керч та обидва береги Керченської протоки' },
+          { key: 'Д', label: 'сучасний Львів (верхівʼя Західного Бугу)' },
+        ],
+        correct: { '1': 'В', '2': 'А', '3': 'Г', '4': 'Б' },
+        explanation: '1-В (Ольвія — поблизу Миколаєва), 2-А (Херсонес — сучасний Севастополь), 3-Г (Боспорське царство — район Керчі), 4-Б (Тіра — Білгород-Дністровський).',
+        repeatTip: 'Географічна привʼязка античних міст-держав Північного Причорноморʼя до сучасних міст України.',
+      },
+      {
+        id: 19,
+        topicId: 2,
+        type: 'sequence',
+        skill: 'Послідовність',
+        text: 'Установіть хронологічну послідовність подій стародавньої історії України.',
+        items: [
+          { key: 'А', label: 'похід перського царя Дарія І у причорноморські степи проти скіфів' },
+          { key: 'Б', label: 'вторгнення гунських племен у Північне Причорноморʼя та розгром держави готів' },
+          { key: 'В', label: 'панування кіммерійських племен у причорноморських степах' },
+          { key: 'Г', label: 'витіснення скіфів зі степів кочовими племенами сарматів' },
+        ],
+        correct: ['В', 'А', 'Г', 'Б'],
+        explanation: 'В (кіммерійці, IX–VII ст. до н. е.) → А (похід Дарія І проти скіфів, 513 р. до н. е.) → Г (сармати, ІІІ ст. до н. е.) → Б (гунська навала, 375 р. н. е.).',
+        repeatTip: 'Послідовність зміни народів у Північному Причорноморʼї: кіммерійці → скіфи → сармати → готи → гуни.',
+      },
+      {
+        id: 20,
+        topicId: 2,
+        type: 'multi3',
+        skill: 'Історичні події',
+        text: 'Визначте ТРИ основні причини Великої грецької колонізації Північного Причорноморʼя у VIII–VI ст. до н. е.',
+        options: [
+          { key: '1', label: 'аграрне перенаселення материкової Греції та нестача родючих земель і хліба' },
+          { key: '2', label: 'прагнення греків залучити скіфів як найманців для війни проти Римської імперії' },
+          { key: '3', label: 'гостра політична та соціальна боротьба в полісах між демосом і аристократією' },
+          { key: '4', label: 'потреба в нових джерелах сировини (зерна, риби, хутра, металів) і ринках збуту ремісничих виробів' },
+          { key: '5', label: 'навала гунів та кочових орд тюркських племен на Балканський півострів' },
+          { key: '6', label: 'поширення християнства та місіонерська діяльність константинопольських патріархів' },
+          { key: '7', label: 'занепад торговельного шляху «із варяг у греки»' },
+        ],
+        correct: ['1', '3', '4'],
+        explanation: 'Причини грецької колонізації мають соціально-економічний та політичний характер: земельний голод (1), політична боротьба в полісах (3), пошук сировини й ринків збуту (4).',
+        repeatTip: 'Причини та наслідки Великої грецької колонізації Північного Причорноморʼя.',
+      },
+
+      // ==================== ТЕМА 3 (21–30) ====================
+      {
+        id: 21,
+        topicId: 3,
+        type: 'single',
+        skill: 'Візуалка · Нумізматика',
+        text: 'За часів Русі-України зображений на фото предмет використовувався як',
+        visualKey: 'hryvnia',
+        options: [
+          { key: 'А', label: 'платіжний засіб (грошово-вагова одиниця).' },
+          { key: 'Б', label: 'ювелірна шийна прикраса для знатних дружинників.' },
+          { key: 'В', label: 'заготовка для наконечника метального списа.' },
+          { key: 'Г', label: 'язичницький оберіг у поховальних обрядах.' },
+        ],
+        correct: 'А',
+        explanation: 'На зображенні — срібна гривна київського типу (шестикутний зливок срібла вагою близько 160 г), що слугувала основною грошово-ваговою одиницею Русі.',
+        repeatTip: 'Грошовий обіг Русі: срібна гривна (зливок), златники та срібники Володимира Великого, безмонетний період.',
+      },
+      {
+        id: 22,
+        topicId: 3,
+        type: 'single',
+        skill: 'Візуалка · Нумізматика',
+        text: 'Що безпосередньо сприяло початку карбування зображених на фото монет?',
+        visualKey: 'volodymyrCoin',
+        options: [
+          { key: 'А', label: 'запровадження християнства як державної релігії Київської держави за Володимира Великого' },
+          { key: 'Б', label: 'створення першого писаного збірника законів — «Руської правди» Ярославом Мудрим' },
+          { key: 'В', label: 'утвердження в Києві князівської династії Рюриковичів за князя Олега' },
+          { key: 'Г', label: 'ухвалення принципу «кожен хай держить вотчину свою» на Любецькому зʼїзді' },
+        ],
+        correct: 'А',
+        explanation: 'На фото — срібник Володимира Великого. Карбування перших власних монет (златників і срібників) почалося після хрещення Русі (988 р.) за візантійським зразком для утвердження суверенітету християнської держави.',
+        repeatTip: 'Реформи Володимира Великого: хрещення Русі (988 р.) та початок карбування златників і срібників із тризубом.',
+      },
+      {
+        id: 23,
+        topicId: 3,
+        type: 'single',
+        skill: 'Цитати',
+        text: 'Коли відбулася подія, описана в уривку з «Повісті минулих літ»: «Рушив Аскольд і Дір на Греків... А руси Цесарград двомастами кораблів оточили. Цесар же ледве в город увійшов, і з патріархом Фотієм усю ніч молитву творили...»?',
+        options: [
+          { key: 'А', label: 'у другій половині VIII ст.' },
+          { key: 'Б', label: 'у першій половині IX ст.' },
+          { key: 'В', label: 'у другій половині IX ст.' },
+          { key: 'Г', label: 'у першій половині X ст.' },
+        ],
+        correct: 'В',
+        explanation: 'Перший відомий похід київських князів Аскольда і Діра на Константинополь відбувся у 860 році (друга половина IX ст.), після чого було укладено перший договір із Візантією.',
+        repeatTip: 'Правління Аскольда (860 р. — похід на Константинополь та перше «Аскольдове хрещення» Русі).',
+      },
+      {
+        id: 24,
+        topicId: 3,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'Який наслідок для міжнародного становища Східної Європи мав розгром князем Святославом Ігоровичем Хозарського каганату в 964–965 рр.?',
+        options: [
+          { key: 'А', label: 'ліквідацію загрози з боку кочових племен на південних кордонах Русі на понад століття' },
+          { key: 'Б', label: 'відкриття вільного доступу до причорноморських степів для кочових орд печенігів' },
+          { key: 'В', label: 'приєднання Кримського півострова та Херсонеса до складу Київської держави' },
+          { key: 'Г', label: 'укладення воєнного союзу між Руссю та Візантійською імперією проти Болгарії' },
+        ],
+        correct: 'Б',
+        explanation: 'Хозарський каганат стримував натиск кочовиків зі сходу; після його знищення Святославом господарями причорноморських степів стали печеніги, які посилили напади на Русь.',
+        repeatTip: 'Суперечливі наслідки східного походу Святослава: знищення Хозарського каганату відкрило шлях печенігам.',
+      },
+      {
+        id: 25,
+        topicId: 3,
+        type: 'single',
+        skill: 'Цитати',
+        text: 'Про якого князя йдеться в уривку історичного джерела: «Отець бо його... землю... хрещенням просвітив, а сей великий князь... засіяв книжними словами серця віруючих людей... Заклав місто велике, у якому тепер Золоті ворота, заклав церкву святої Софії митрополичу...»?',
+        options: [
+          { key: 'А', label: 'Володимира Великого' },
+          { key: 'Б', label: 'Ярослава Мудрого' },
+          { key: 'В', label: 'Володимира Мономаха' },
+          { key: 'Г', label: 'Мстислава Володимировича' },
+        ],
+        correct: 'Б',
+        explanation: 'Батько (Володимир) хрестив землю, а син (Ярослав Мудрий) розбудував «місто Ярослава» із Золотими воротами та Софійським собором, заснував бібліотеку.',
+        repeatTip: 'Розрізнення розбудови Києва: «місто Володимира» (Десятинна церква) та «місто Ярослава» (Софійський собор, Золоті ворота).',
+      },
+      {
+        id: 26,
+        topicId: 3,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'У чому полягала головна сутність політичної роздробленості Русі у XII — першій половині XIII ст.?',
+        options: [
+          { key: 'А', label: 'у повному розриві економічних, династичних і церковних звʼязків між землями' },
+          { key: 'Б', label: 'у перетворенні удільних князівств на фактично самостійні державні утворення зі збереженням номінальної єдності династії та церкви' },
+          { key: 'В', label: 'у ліквідації великокнязівського столу в Києві та передачі влади народному вічу' },
+          { key: 'Г', label: 'у добровільному підпорядкуванні всіх руських земель владі візантійського імператора' },
+        ],
+        correct: 'Б',
+        explanation: 'Роздробленість Русі мала характер федеративної монархії: удільні князівства зміцніли й стали самостійними, проте зберігалися єдина династія Рюриковичів, православна митрополія та право («Руська правда»).',
+        repeatTip: 'Причини, сутність і наслідки політичної роздробленості Русі.',
+      },
+      {
+        id: 27,
+        topicId: 3,
+        type: 'matching',
+        skill: 'Дати',
+        text: 'Установіть відповідність між роком та подією з історії Русі-України.',
+        left: [
+          { key: '1', label: '1037 р.' },
+          { key: '2', label: '1056–1057 рр.' },
+          { key: '3', label: '1113 р.' },
+          { key: '4', label: '1187 р.' },
+        ],
+        right: [
+          { key: 'А', label: 'перша літописна згадка назви «Україна» у Київському літописі та створення «Слова о полку Ігоревім»' },
+          { key: 'Б', label: 'заснування першої камʼяної церкви Русі — Десятинної церкви в Києві' },
+          { key: 'В', label: 'створення найдавнішої датованої рукописної книги Русі — Остромирового Євангелія' },
+          { key: 'Г', label: 'завершення будівництва або закладення Софійського собору в Києві, заснування при ньому бібліотеки' },
+          { key: 'Д', label: 'воцаріння Володимира Мономаха в Києві, укладення ним «Статуту» та першої редакції «Повісті минулих літ» Нестором' },
+        ],
+        correct: { '1': 'Г', '2': 'В', '3': 'Д', '4': 'А' },
+        explanation: '1-Г (1037 р. — Софійський собор і бібліотека), 2-В (1056–1057 рр. — Остромирове Євангеліє), 3-Д (1113 р. — Мономах і Нестор), 4-А (1187 р. — перша згадка назви «Україна»).',
+        repeatTip: 'Ключові дати культури та політики XI–XII ст. (1037, 1056–1057, 1097, 1113, 1187).',
+      },
+      {
+        id: 28,
+        topicId: 3,
+        type: 'matching',
+        skill: 'Поняття',
+        text: 'Установіть відповідність між мистецтвознавчим терміном доби Русі-України та його визначенням.',
+        left: [
+          { key: '1', label: 'фреска' },
+          { key: '2', label: 'мозаїка' },
+          { key: '3', label: 'книжкова мініатюра' },
+          { key: '4', label: 'ікона' },
+        ],
+        right: [
+          { key: 'А', label: 'живописне зображення святих, виконане темперними фарбами на деревʼяній дошці за церковними канонами' },
+          { key: 'Б', label: 'кольоровий малюнок, що ілюстрував і прикрашав текст рукописної книги' },
+          { key: 'В', label: 'картина, написана водяними фарбами по свіжій вогкій штукатурці стін храму' },
+          { key: 'Г', label: 'зображення, викладене на цементній основі з різнокольорових шматочків смальти або камінців' },
+          { key: 'Д', label: 'літературно-історичний твір, у якому розповідь про події велася за роками («в літо...»)' },
+        ],
+        correct: { '1': 'В', '2': 'Г', '3': 'Б', '4': 'А' },
+        explanation: '1-В (фреска — розпис по вогкій штукатурці), 2-Г (мозаїка — зі смальти), 3-Б (мініатюра — в рукописі), 4-А (ікона — на дошці).',
+        repeatTip: 'Терміни сакрального мистецтва та книжкової культури Русі-України.',
+      },
+      {
+        id: 29,
+        topicId: 3,
+        type: 'sequence',
+        skill: 'Послідовність',
+        text: 'Установіть хронологічну послідовність подій, відображених в уривках з літопису.',
+        items: [
+          { key: 'А', label: '«І поставив він кумири на пагорбі поза двором теремним: Перуна деревʼяного, і Хорса, і Дажбога...»' },
+          { key: 'Б', label: '«Аскольд же і Дір прийшли... І мовив Олег: "Ви оба не є князі, ні роду княжого. А я єсьм роду княжого". І вбили Аскольда і Діра...»' },
+          { key: 'В', label: '«...Заложив князь город — велий Київ, а в города сього ворота є Золоті. Спорудив же й церкву Святої Софії...»' },
+          { key: 'Г', label: '«І прибули [князі] на раду в Любеч для влаштування миру, і мовили один одному: "Кожен хай держить вотчину свою"...»' },
+        ],
+        correct: ['Б', 'А', 'В', 'Г'],
+        explanation: 'Б (882 р. — вокняжіння Олега) → А (980 р. — язичницька реформа Володимира) → В (1037 р. — будівництво Ярослава Мудрого) → Г (1097 р. — Любецький зʼїзд).',
+        repeatTip: 'Хронологія ключових реформ та зʼїздів князів IX–XI ст.',
+      },
+      {
+        id: 30,
+        topicId: 3,
+        type: 'multi3',
+        skill: 'Персоналії',
+        text: 'Оберіть ТРИ факти, що стосуються державної та військової діяльності князя Володимира Мономаха.',
+        options: [
+          { key: '1', label: 'організація переможних обʼєднаних походів руських князів у степ проти половців («хрестовий похід» 1111 р.)' },
+          { key: '2', label: 'запровадження першої податкової реформи — встановлення «уроків» і «погостів»' },
+          { key: '3', label: 'ініціювання скликання князівських зʼїздів (снемів), зокрема Любецького зʼїзду 1097 р.' },
+          { key: '4', label: 'ухвалення «Статуту», що обмежував лихварські відсотки та боргове рабство закупів' },
+          { key: '5', label: 'остаточний розгром печенігів під стінами Києва у 1036 році' },
+          { key: '6', label: 'прийняття королівської корони від посланців Папи Римського в Дорогочині' },
+          { key: '7', label: 'приєднання Червенських міст у результаті походу на Польщу у 981 році' },
+        ],
+        correct: ['1', '3', '4'],
+        explanation: 'Володимир Мономах очолив боротьбу проти половців (1), був ініціатором Любецького та Витечівського зʼїздів (3) і доповнив «Руську правду» своїм «Статутом» 1113 р. (4).',
+        repeatTip: 'Діяльність Володимира Мономаха (1113–1125 рр.) та його твір «Повчання дітям».',
+      },
+
+      // ==================== ТЕМА 4 (31–40) ====================
+      {
+        id: 31,
+        topicId: 4,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'Що стало безпосередньою передумовою тимчасового розпаду Галицько-Волинської держави та втручання Угорщини й Польщі у 1205 році?',
+        options: [
+          { key: 'А', label: 'поразка обʼєднаних русько-половецьких військ від монголів у битві на річці Калці' },
+          { key: 'Б', label: 'загибель князя Романа Мстиславича під Завихостом і малолітство його синів Данила та Василька' },
+          { key: 'В', label: 'облога й розорення Києва монгольським військом хана Батия' },
+          { key: 'Г', label: 'перенесення столиці держави з Галича до новозбудованого міста Холм' },
+        ],
+        correct: 'Б',
+        explanation: 'У 1205 р. засновник держави Роман Мстиславич загинув у Польщі під Завихостом, залишивши малолітніх синів, чим скористалися галицькі бояри, Угорщина та Польща.',
+        repeatTip: 'Періодизація Галицько-Волинської держави: обʼєднання 1199 р. → загибель Романа 1205 р. → доба боярської смути (1205–1238 рр.).',
+      },
+      {
+        id: 32,
+        topicId: 4,
+        type: 'single',
+        skill: 'Цитати',
+        text: 'Про яку подію 1238 року йдеться в уривку з Галицько-Волинського літопису: «Данило сказав: "Негоже держати отчину нашу крижевникам-темплічам, тобто соломонічам". І пішли вони обидва на них із великою силою, узяли город... і старійшину їх Бруно схопили...»?',
+        options: [
+          { key: 'А', label: 'розгром німецьких рицарів-хрестоносців Добжинського ордену під Дорогочином' },
+          { key: 'Б', label: 'перемогу над угорсько-польським військом і галицькими боярами у битві під Ярославом' },
+          { key: 'В', label: 'оборону Києва воєводою Дмитром від військ хана Батия' },
+          { key: 'Г', label: 'коронацію Данила Романовича як першого руського короля' },
+        ],
+        correct: 'А',
+        explanation: 'Навесні 1238 р. Данило й Василько Романовичі розбили рицарів Добжинського ордену під Дорогочином, повернувши Підляшшя.',
+        repeatTip: 'Ключові перемоги Данила Романовича: Дорогочин (1238 р. — хрестоносці) та Ярослав (1245 р. — остаточний злам опору бояр, угорців і поляків).',
+      },
+      {
+        id: 33,
+        topicId: 4,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'Яке історичне значення мала битва під Ярославом (1245 р.) для внутрішньої та зовнішньої політики Данила Романовича?',
+        options: [
+          { key: 'А', label: 'остаточно зламала опір галицького боярства та поклала край втручанню Угорщини і Польщі у справи держави' },
+          { key: 'Б', label: 'звільнила Галицько-Волинську державу від виплати данини та дипломатичної залежності від Золотої Орди' },
+          { key: 'В', label: 'призвела до приєднання Київського та Чернігівського князівств до володінь Данила' },
+          { key: 'Г', label: 'започаткувала антиординський хрестовий похід європейських монархів на чолі з Папою Римським' },
+        ],
+        correct: 'А',
+        explanation: 'Перемога під Ярославом у 1245 р. остаточно придушила сорокарічну боярську смуту та агресію Угорщини і Польщі, завершивши відновлення єдності держави.',
+        repeatTip: 'Значення битви під Ярославом (1245 р.) та поїздки Данила до хана Батия (1245–1246 рр.).',
+      },
+      {
+        id: 34,
+        topicId: 4,
+        type: 'single',
+        skill: 'Поняття',
+        text: 'Поява в історичному лексиконі руських земель середини XIII ст. понять «ярлик», «баскак», «число» безпосередньо повʼязана з',
+        options: [
+          { key: 'А', label: 'наслідками монгольської навали та встановленням золотоординського панування' },
+          { key: 'Б', label: 'поширенням магдебурзького права в містах Галичини та Волині' },
+          { key: 'В', label: 'укладенням Люблінської та Берестейської уній' },
+          { key: 'Г', label: 'запровадженням фільварково-панщинної системи господарювання' },
+        ],
+        correct: 'А',
+        explanation: 'Ярлик (ханська грамота на князювання), баскак (намісник хана, контролер збору данини) та «число» (перепис населення для оподаткування) — реалії золотоординського ярма.',
+        repeatTip: 'Термінологія золотоординського панування: ярлик, баскак, вихід (ординський тягар), число.',
+      },
+      {
+        id: 35,
+        topicId: 4,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'Яку головну мету переслідував князь Данило Романович, приймаючи у 1253 р. в Дорогочині королівську корону від Папи Римського Інокентія IV?',
+        options: [
+          { key: 'А', label: 'сформувати коаліцію європейських держав для спільної збройної боротьби проти Золотої Орди та піднести міжнародний авторитет держави' },
+          { key: 'Б', label: 'ліквідувати православну церкву на руських землях та запровадити католицизм як єдину релігію' },
+          { key: 'В', label: 'передати спадкові права на Галицько-Волинське князівство угорській династії Арпадів' },
+          { key: 'Г', label: 'отримати військову допомогу Тевтонського ордену для війни проти Великого князівства Литовського' },
+        ],
+        correct: 'А',
+        explanation: 'Данило розраховував на обіцяний Папою хрестовий похід європейських держав проти монголів і прагнув зміцнити міжнародний статус Королівства Руського.',
+        repeatTip: 'Коронація Данила Галицького (1253 р.): причини, місце (Дорогочин) та геополітичні результати.',
+      },
+      {
+        id: 36,
+        topicId: 4,
+        type: 'single',
+        skill: 'Персоналії',
+        text: 'За правління якого галицько-волинського правителя на початку XIV ст. (1303 р.) було засновано окрему Галицьку православну митрополію та карбовано печатку з написом «Король Русі, князь Володимирії»?',
+        options: [
+          { key: 'А', label: 'Лева Даниловича' },
+          { key: 'Б', label: 'Юрія І Львовича' },
+          { key: 'В', label: 'Андрія та Лева Юрійовичів' },
+          { key: 'Г', label: 'Юрія ІІ Болеслава' },
+        ],
+        correct: 'Б',
+        explanation: 'Юрій І Львович (1301–1308 рр.) переніс столицю до Володимира, носив титул «Короля Русі» та домігся від константинопольського патріарха створення Галицької митрополії у 1303 р.',
+        repeatTip: 'Наступники Данила: Лев Данилович (приєднання Люблінської землі й Закарпаття, перенесення столиці до Львова) та Юрій І Львович (1303 р. — Галицька митрополія).',
+      },
+      {
+        id: 37,
+        topicId: 4,
+        type: 'matching',
+        skill: 'Дати',
+        text: 'Установіть відповідність між датою та подією історії Королівства Руського й монгольської навали.',
+        left: [
+          { key: '1', label: '1199 р.' },
+          { key: '2', label: '1223 р.' },
+          { key: '3', label: '1240 р.' },
+          { key: '4', label: '1253 р.' },
+        ],
+        right: [
+          { key: 'А', label: 'коронація Данила Романовича в Дорогочині, утвердження титулу Короля Русі' },
+          { key: 'Б', label: 'перша зустріч руських князів і половців із монгольським військом у битві на річці Калці' },
+          { key: 'В', label: 'обʼєднання Галицького і Волинського князівств князем Романом Мстиславичем' },
+          { key: 'Г', label: 'героїчна оборона Києва під проводом воєводи Дмитра та розорення міста військами хана Батия' },
+          { key: 'Д', label: 'розгром галицьких бояр та угорсько-польського війська у битві під Ярославом' },
+        ],
+        correct: { '1': 'В', '2': 'Б', '3': 'Г', '4': 'А' },
+        explanation: '1-В (1199 р. — обʼєднання), 2-Б (1223 р. — Калка), 3-Г (1240 р. — оборона Києва), 4-А (1253 р. — коронація Данила).',
+        repeatTip: 'Обовʼязкові дати Теми 4: 1199, 1223, 1238, 1240, 1245, 1253, 1303.',
+      },
+      {
+        id: 38,
+        topicId: 4,
+        type: 'matching',
+        skill: 'Цитати',
+        text: 'Установіть відповідність між уривком з історичного джерела та подією або діячем, якого він стосується.',
+        left: [
+          { key: '1', label: '«Був він самодержцем всієї Руської землі... кидався був на поганих, як той лев, і переходив землю їх, як той орел...»' },
+          { key: '2', label: '«Була рада всіх князів у місті Києві, і вирішили на раді так: "Краще нам зустріти їх на чужій землі, ніж на своїй"...»' },
+          { key: '3', label: '«І поставив Батий пороки під город коло воріт Лядських... і [воєвода] Дмитро поранений був...»' },
+          { key: '4', label: '«Коли ж побачив король, що немає йому допомоги від королів і папи, то вийшов із Холма і поїхав до Батия...»' },
+        ],
+        right: [
+          { key: 'А', label: 'оборона Києва від монгольських орд хана Батия в листопаді–грудні 1240 р.' },
+          { key: 'Б', label: 'літописна характеристика князя Романа Мстиславича — засновника Галицько-Волинської держави' },
+          { key: 'В', label: 'дипломатична поїздка Данила Романовича до Золотої Орди для збереження держави від розорення' },
+          { key: 'Г', label: 'підготовка руських князів до походу проти монголів напередодні битви на річці Калці (1223 р.)' },
+          { key: 'Д', label: 'укладення династичного союзу з Угорщиною за князя Юрія ІІ Болеслава' },
+        ],
+        correct: { '1': 'Б', '2': 'Г', '3': 'А', '4': 'В' },
+        explanation: '1-Б (Роман Мстиславич), 2-Г (нарада князів перед Калкою 1223 р.), 3-А (облога Києва 1240 р., Лядські ворота і воєвода Дмитро), 4-В (поїздка Данила в Орду).',
+        repeatTip: 'Маркери цитат з Галицько-Волинського літопису (Роман Мстиславич, Калка, Лядські ворота, Холм).',
+      },
+      {
+        id: 39,
+        topicId: 4,
+        type: 'sequence',
+        skill: 'Послідовність',
+        text: 'Установіть хронологічну послідовність подій історії Галицько-Волинської держави та монгольської навали.',
+        items: [
+          { key: 'А', label: 'перша поразка русько-половецького війська від монголів на річці Калці' },
+          { key: 'Б', label: 'коронація Данила Романовича в Дорогочині' },
+          { key: 'В', label: 'захоплення Києва монголами та руйнування Десятинної церкви' },
+          { key: 'Г', label: 'обʼєднання Галицького та Волинського князівств Романом Мстиславичем' },
+        ],
+        correct: ['Г', 'А', 'В', 'Б'],
+        explanation: 'Г (1199 р.) → А (1223 р.) → В (1240 р.) → Б (1253 р.).',
+        repeatTip: 'Хронологічний ланцюжок подій XIII століття.',
+      },
+      {
+        id: 40,
+        topicId: 4,
+        type: 'multi3',
+        skill: 'Історичні події',
+        text: 'Визначте ТРИ наслідки монгольської навали та встановлення золотоординського панування для українських земель.',
+        options: [
+          { key: '1', label: 'масове руйнування міст (Києва, Чернігова, Переяслава), занепад камʼяного будівництва та ремесел' },
+          { key: '2', label: 'запровадження системи політичної та фінансової залежності князівств (ярлики, баскаки, ординський вихід)' },
+          { key: '3', label: 'припинення існування самостійної державності на теренах Галичини та Волині вже в 1240 році' },
+          { key: '4', label: 'консервація політичної роздробленості та ослаблення земель перед експансією західних сусідів' },
+          { key: '5', label: 'повне зникнення православної церкви та перенесення митрополичої кафедри до Риму' },
+          { key: '6', label: 'початок масового закріпачення селян на основі Третього Литовського статуту' },
+          { key: '7', label: 'ліквідація вічового устрою в усіх містах Великого князівства Литовського' },
+        ],
+        correct: ['1', '2', '4'],
+        explanation: 'Монгольська навала спричинила фізичне руйнування міст і ремесел (1), ярликово-данницьку залежність (2) та ослаблення руських земель перед Польщею й Литвою (4). Галицько-Волинська держава проіснувала ще століття (до 1340 р.).',
+        repeatTip: 'Наслідки монгольської навали (демографічні, економічні, політичні) та відмінність становища Підніпровʼя і Галицько-Волинської держави.',
+      },
+
+      // ==================== ТЕМА 5 (41–50) ====================
+      {
+        id: 41,
+        topicId: 5,
+        type: 'single',
+        skill: 'Візуалка · Символіка і постаті',
+        text: 'Якого видатного історичного діяча — переможця московського війська під Оршею (1514 р.) — зображено на поданій поштовій марці України?',
+        visualKey: 'orshaStamp',
+        options: [
+          { key: 'А', label: 'Юрія Дрогобича (Котермака)' },
+          { key: 'Б', label: 'Данила Романовича' },
+          { key: 'В', label: 'Дмитра Вишневецького' },
+          { key: 'Г', label: 'Костянтина Івановича Острозького' },
+        ],
+        correct: 'Г',
+        explanation: 'На поштовій марці зображено князя Костянтина Івановича Острозького — великого гетьмана литовського, переможця в битві під Оршею (1514 р.).',
+        repeatTip: 'Постать князя Костянтина Івановича Острозького (битва під Оршею 1514 р., захист південних кордонів від татар, підтримка православʼя).',
+      },
+      {
+        id: 42,
+        topicId: 5,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'У результаті якої події 1362 року Велике князівство Литовське розбило золотоординських правителів і приєднало Київщину, Переяславщину та Поділля?',
+        options: [
+          { key: 'А', label: 'битви на річці Сині Води за князювання Ольгерда' },
+          { key: 'Б', label: 'укладення Кревської унії між Литвою та Польщею' },
+          { key: 'В', label: 'Грюнвальдської битви проти Тевтонського ордену' },
+          { key: 'Г', label: 'битви на річці Ворсклі за князювання Вітовта' },
+        ],
+        correct: 'А',
+        explanation: 'У 1362 р. великий князь литовський Ольгерд розгромив трьох татарських ханів у битві на р. Сині Води, поклавши край золотоординському пануванню на Подніпровʼї та Поділлі.',
+        repeatTip: 'Битва на Синіх Водах (1362 р.): князь Ольгерд, вигнання Золотої Орди з Київщини, Переяславщини й Поділля.',
+      },
+      {
+        id: 43,
+        topicId: 5,
+        type: 'single',
+        skill: 'Цитати',
+        text: 'Про який край ідеться в уривку джерела: «Після смерті польського короля Казимира ІІІ Великого цей край перейшов під владу Угорщини. Однак після укладення Кревської унії Польща остаточно приєднує його до своїх володінь, утворивши на його теренах Руське воєводство (1434 р.)»?',
+        options: [
+          { key: 'А', label: 'Галичину' },
+          { key: 'Б', label: 'Волинь' },
+          { key: 'В', label: 'Східне Поділля' },
+          { key: 'Г', label: 'Закарпаття' },
+        ],
+        correct: 'А',
+        explanation: 'Після війни за галицько-волинську спадщину (1340–1392 рр.) Галичина відійшла до Польщі, де у 1434 р. на її теренах (а також Холмщини) було утворено Руське воєводство з центром у Львові.',
+        repeatTip: 'Поділ галицько-волинської спадщини: Галичина та Західна Волинь — Польщі (Руське і Белзьке воєводства), Східна Волинь — Литві.',
+      },
+      {
+        id: 44,
+        topicId: 5,
+        type: 'single',
+        skill: 'Історичні події',
+        text: 'Чим була зумовлена остаточна ліквідація Волинського (1452 р.) та Київського (1471 р.) удільних князівств у складі Великого князівства Литовського?',
+        options: [
+          { key: 'А', label: 'політикою централізації та уніфікації державного управління, перетворенням князівств на звичайні воєводства' },
+          { key: 'Б', label: 'масовим антилитовським повстанням козацтва на чолі з Дмитром Вишневецьким' },
+          { key: 'В', label: 'переходом Волині та Київщини до складу Польського королівства за умовами Кревської унії' },
+          { key: 'Г', label: 'захопленням Києва та Луцька військами Кримського ханства' },
+        ],
+        correct: 'А',
+        explanation: 'Великі князі литовські (Вітовт, а згодом Казимир IV) проводили політику централізації, замінюючи автономні удільні князівства намісництвами та воєводствами.',
+        repeatTip: 'Ліквідація удільних князівств: Волинське (1452 р., після смерті Свидригайла) та Київське (1471 р., після смерті Семена Олельковича).',
+      },
+      {
+        id: 45,
+        topicId: 5,
+        type: 'single',
+        skill: 'Персоналії',
+        text: 'Чим уславився в європейській науці та культурі уродженець Галичини Юрій Дрогобич (Котермак) у другій половині XV ст.?',
+        options: [
+          { key: 'А', label: 'став доктором медицини й філософії, ректором Болонського університету та автором першої друкованої книги українського автора (1483 р.)' },
+          { key: 'Б', label: 'заснував першу словʼяно-греко-латинську академію в Острозі та видав Острозьку Біблію' },
+          { key: 'В', label: 'розписав фресками каплицю Святої Трійці в Люблінському замку' },
+          { key: 'Г', label: 'очолив оборону Поділля від набігів кримських татар і турків-османів' },
+        ],
+        correct: 'А',
+        explanation: 'Юрій Дрогобич (Котермак) — видатний гуманіст, ректор Болонського університету (1481–1482 рр.), автор першої друкованої книги українського походження «Прогностична оцінка поточного 1483 року».',
+        repeatTip: 'Культура XIV — початку XVI ст.: Юрій Дрогобич, Швайпольт Фіоль (першодруки кирилицею у Кракові 1491 р.), Острозький і Луцький замки.',
+      },
+      {
+        id: 46,
+        topicId: 5,
+        type: 'single',
+        skill: 'Поняття',
+        text: 'Як називалася форма земельної відробіткової ренти, запровадження якої закріплювалося в уривку джерела: «...а до роботи приступати підданим, як сонце сходить, а зійти з роботи, як заходить сонце...»?',
+        options: [
+          { key: 'А', label: 'полюддя' },
+          { key: 'Б', label: 'десятина' },
+          { key: 'В', label: 'панщина' },
+          { key: 'Г', label: 'подушне' },
+        ],
+        correct: 'В',
+        explanation: 'Панщина — обовʼязкова безкоштовна робота залежного селянина власним реманентом у господарстві (фільварку) пана-землевласника.',
+        repeatTip: 'Соціально-економічні поняття XIV–XVI ст.: фільварок, панщина, кріпацтво, шляхта, магдебурзьке право, магістрат, цехи.',
+      },
+      {
+        id: 47,
+        topicId: 5,
+        type: 'matching',
+        skill: 'Дати',
+        text: 'Установіть відповідність між датою та подією XIV–XV ст.',
+        left: [
+          { key: '1', label: '1362 р.' },
+          { key: '2', label: '1385 р.' },
+          { key: '3', label: '1449 р.' },
+          { key: '4', label: '1471 р.' },
+        ],
+        right: [
+          { key: 'А', label: 'остаточне відокремлення Кримського ханства від Золотої Орди за правління Хаджі-Гірея' },
+          { key: 'Б', label: 'остаточна ліквідація Київського удільного князівства та перетворення його на воєводство ВКЛ' },
+          { key: 'В', label: 'укладення Кревської унії — династичного союзу Великого князівства Литовського та Польщі' },
+          { key: 'Г', label: 'розгром золотоординців литовсько-руським військом Ольгерда у битві на річці Сині Води' },
+          { key: 'Д', label: 'розгром Тевтонського ордену обʼєднаними військами Польщі, Литви та руських полків під Грюнвальдом' },
+        ],
+        correct: { '1': 'Г', '2': 'В', '3': 'А', '4': 'Б' },
+        explanation: '1-Г (1362 р. — Сині Води), 2-В (1385 р. — Кревська унія), 3-А (1449 р. — утворення Кримського ханства), 4-Б (1471 р. — ліквідація Київського князівства).',
+        repeatTip: 'Хронологічна сітка Теми 5: 1362, 1385, 1410, 1434, 1449, 1452, 1471, 1478, 1514.',
+      },
+      {
+        id: 48,
+        topicId: 5,
+        type: 'matching',
+        skill: 'Поняття',
+        text: 'Установіть відповідність між терміном міського й станового життя XIV–XVI ст. та його визначенням.',
+        left: [
+          { key: '1', label: 'магістрат' },
+          { key: '2', label: 'цехи' },
+          { key: '3', label: 'фільварок' },
+          { key: '4', label: 'шляхта' },
+        ],
+        right: [
+          { key: 'А', label: 'велике багатогалузеве шляхетське господарство, орієнтоване на ринок і засноване на праці кріпаків' },
+          { key: 'Б', label: 'привілейований панівний військово-землевласницький стан у Польщі, Литві та на українських землях' },
+          { key: 'В', label: 'виборний орган міського самоврядування (що складався з ради та лави) у містах із магдебурзьким правом' },
+          { key: 'Г', label: 'корпоративні обʼєднання вільних ремісників однієї або кількох споріднених спеціальностей у містах' },
+          { key: 'Д', label: 'громадські релігійно-просвітницькі організації православних міщан для захисту віри та освіти' },
+        ],
+        correct: { '1': 'В', '2': 'Г', '3': 'А', '4': 'Б' },
+        explanation: '1-В (магістрат), 2-Г (цехи), 3-А (фільварок), 4-Б (шляхта).',
+        repeatTip: 'Чітке розрізнення понять міського життя (магістрат, ратуша, війт, цехи) та аграрно-станового устрою (фільварок, шляхта, панщина).',
+      },
+      {
+        id: 49,
+        topicId: 5,
+        type: 'sequence',
+        skill: 'Послідовність',
+        text: 'Установіть хронологічну послідовність подій на українських землях у XIV–XVI ст.',
+        items: [
+          { key: 'А', label: 'укладення Кревської династичної унії між ВКЛ і Польським королівством' },
+          { key: 'Б', label: 'перемога військ під проводом князя Костянтина Острозького над московською армією під Оршею' },
+          { key: 'В', label: 'утворення Кримського ханства на чолі з династією Гіреїв' },
+          { key: 'Г', label: 'остаточна ліквідація Київського удільного князівства' },
+        ],
+        correct: ['А', 'В', 'Г', 'Б'],
+        explanation: 'А (1385 р. — Кревська унія) → В (1449 р. — Кримське ханство) → Г (1471 р. — ліквідація Київського князівства) → Б (1514 р. — битва під Оршею).',
+        repeatTip: 'Послідовність подій кінця XIV — початку XVI ст.',
+      },
+      {
+        id: 50,
+        topicId: 5,
+        type: 'multi3',
+        skill: 'Історичні події',
+        text: 'Визначте ТРИ характерні риси суспільно-політичного становища українських земель у складі Великого князівства Литовського в XIV–XV ст.',
+        options: [
+          { key: '1', label: 'широке використання «руської» (староукраїнської) мови як мови діловодства та судочинства' },
+          { key: '2', label: 'збереження давньоруських правових традицій («Руської правди») за принципом «старини не рушимо, новини не вводимо»' },
+          { key: '3', label: 'негайне й примусове навернення всього православного населення в католицизм одразу після 1362 року' },
+          { key: '4', label: 'поступова централізація держави та ліквідація автономії удільних князівств у XV столітті' },
+          { key: '5', label: 'запровадження реєстрового козацтва польським королем Стефаном Баторієм' },
+          { key: '6', label: 'повна заборона надання містам магдебурзького права на Волині та Київщині' },
+          { key: '7', label: 'перенесення столиці Великого князівства Литовського до Львова' },
+        ],
+        correct: ['1', '2', '4'],
+        explanation: 'У ВКЛ діяв принцип збереження старовини: діловодство велося «руською» мовою (1), зберігалися норми «Руської правди» (2), але в XV ст. автономія удільних князівств була поступово ліквідована (4).',
+        repeatTip: 'Особливості політики Великого князівства Литовського на українських землях (толерантність на початковому етапі та централізація у XV ст.).',
+      },
+    ];
+
+    // ==================== СТАН ДОДАТКА ====================
+    let activeTopicFilter = 'all';
+    const userAnswers = {};
+    let isSubmitted = false;
+    let studentName = '';
+    let remainingSeconds = 60 * 60;
+    let timerPaused = false;
+    let timerInterval = null;
+
+    function startDiagnostic() {
+      const nameInput = document.getElementById('student-name-input');
+      studentName = nameInput ? nameInput.value.trim() : '';
+
+      const welcomeScreen = document.getElementById('welcome-screen');
+      const workspace = document.getElementById('test-workspace');
+      const timerControls = document.getElementById('header-timer-controls');
+      const progressWrap = document.getElementById('header-progress-wrap');
+
+      if (welcomeScreen) welcomeScreen.classList.add('hidden');
+      if (workspace) workspace.classList.remove('hidden');
+      if (timerControls) {
+        timerControls.classList.remove('hidden');
+        timerControls.classList.add('flex');
+      }
+      if (progressWrap) progressWrap.classList.remove('hidden');
+
+      updateTimerDisplay();
+      startTimer();
+      updateProgress();
+      renderTopicTabs();
+      renderNavigator();
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerPaused || isSubmitted) return;
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          showNotice('Час вичерпано! Зріз автоматично завершено, нижче сформовано ваш детальний аналіз.', 'warn');
+          submitDiagnostic(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(remainingSeconds / 60);
+      const secs = remainingSeconds % 60;
+      const display = document.getElementById('timer-display');
+      const box = document.getElementById('timer-box');
+      if (display) {
+        display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      if (box) {
+        if (remainingSeconds <= 300) {
+          box.classList.add('border-terracotta', 'bg-terracotta/10');
+          if (display) display.classList.replace('text-forest', 'text-terracotta');
+        } else {
+          box.classList.remove('border-terracotta', 'bg-terracotta/10');
+          if (display) display.classList.replace('text-terracotta', 'text-forest');
+        }
+      }
+    }
+
+    function toggleTimer() {
+      timerPaused = !timerPaused;
+      const btn = document.getElementById('btn-pause-timer');
+      if (btn) {
+        btn.textContent = timerPaused ? 'Продовжити' : 'Пауза';
+      }
+    }
+
+    function resetTimer() {
+      remainingSeconds = 60 * 60;
+      timerPaused = false;
+      const btn = document.getElementById('btn-pause-timer');
+      if (btn) btn.textContent = 'Пауза';
+      updateTimerDisplay();
+    }
+
+    function showNotice(message, type = 'info') {
+      const box = document.getElementById('notice-box');
+      const text = document.getElementById('notice-text');
+      if (!box || !text) return;
+      box.className = 'mb-6 rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-4';
+      if (type === 'warn') {
+        box.classList.add('bg-terracotta/10', 'border-terracotta/40', 'text-terracotta');
+      } else {
+        box.classList.add('bg-olive/10', 'border-olive/40', 'text-forest');
+      }
+      text.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    function hideNotice() {
+      const box = document.getElementById('notice-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return false;
+      if (q.type === 'single') return typeof ans === 'string' && ans.length > 0;
+      if (q.type === 'multi3') return Array.isArray(ans) && ans.length === 3;
+      if (q.type === 'matching') {
+        return ['1', '2', '3', '4'].every((k) => Boolean(ans[k]));
+      }
+      if (q.type === 'sequence') {
+        return Array.isArray(ans) && ans.length === 4 && ans.every((v) => Boolean(v));
+      }
+      return false;
+    }
+
+    function isQuestionPartiallyAnswered(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return false;
+      if (q.type === 'multi3') return Array.isArray(ans) && ans.length > 0 && ans.length < 3;
+      if (q.type === 'matching') {
+        const count = ['1', '2', '3', '4'].filter((k) => Boolean(ans[k])).length;
+        return count > 0 && count < 4;
+      }
+      if (q.type === 'sequence') {
+        const count = Array.isArray(ans) ? ans.filter((v) => Boolean(v)).length : 0;
+        return count > 0 && count < 4;
+      }
+      return false;
+    }
+
+    function getMaxPoints(q) {
+      return q.type === 'matching' || q.type === 'multi3' ? 2 : 1;
+    }
+
+    function scoreQuestion(q) {
+      const ans = userAnswers[q.id];
+      if (!ans) return 0;
+
+      if (q.type === 'single') {
+        return ans === q.correct ? 1 : 0;
+      }
+
+      if (q.type === 'sequence') {
+        if (!Array.isArray(ans) || ans.length !== 4) return 0;
+        const ok = q.correct.every((val, idx) => ans[idx] === val);
+        return ok ? 1 : 0;
+      }
+
+      if (q.type === 'multi3') {
+        if (!Array.isArray(ans)) return 0;
+        const matches = ans.filter((item) => q.correct.includes(item)).length;
+        if (matches === 3) return 2;
+        if (matches === 2) return 1;
+        return 0;
+      }
+
+      if (q.type === 'matching') {
+        let pairs = 0;
+        ['1', '2', '3', '4'].forEach((k) => {
+          if (ans[k] === q.correct[k]) pairs++;
+        });
+        if (pairs === 4) return 2;
+        if (pairs >= 2) return 1;
+        return 0;
+      }
+
+      return 0;
+    }
+
+    function renderTopicTabs() {
+      const container = document.getElementById('topic-tabs');
+      if (!container) return;
+
+      const allCount = QUESTIONS.filter((q) => isQuestionAnswered(q)).length;
+      let html = `
+        <button
+          type="button"
+          onclick="setTopicFilter('all')"
+          class="px-3.5 py-2 rounded-2xl text-xs font-bold border transition cursor-pointer ${
+            activeTopicFilter === 'all'
+              ? 'bg-forest text-card border-forest shadow-sm'
+              : 'bg-parchment hover:bg-parchmentDark text-forest border-borderWarm'
+          }"
+        >
+          Усі теми (${allCount}/50)
+        </button>
+      `;
+
+      TOPICS.forEach((t) => {
+        const topicQs = QUESTIONS.filter((q) => q.topicId === t.id);
+        const done = topicQs.filter((q) => isQuestionAnswered(q)).length;
+        const active = activeTopicFilter === t.id;
+        html += `
+          <button
+            type="button"
+            onclick="setTopicFilter(${t.id})"
+            class="px-3.5 py-2 rounded-2xl text-xs font-semibold border transition cursor-pointer ${
+              active
+                ? 'bg-olive text-card border-olive shadow-sm'
+                : 'bg-parchment hover:bg-parchmentDark text-forest border-borderWarm'
+            }"
+          >
+            ${t.short} (${done}/${topicQs.length})
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderNavigator() {
+      const nav = document.getElementById('question-navigator');
+      if (!nav) return;
+
+      nav.innerHTML = QUESTIONS.map((q) => {
+        const answered = isQuestionAnswered(q);
+        const partial = isQuestionPartiallyAnswered(q);
+        let btnClass = 'bg-parchment hover:bg-parchmentDark text-muted border-borderWarm';
+
+        if (isSubmitted) {
+          const pts = scoreQuestion(q);
+          const max = getMaxPoints(q);
+          if (pts === max) {
+            btnClass = 'bg-olive text-card border-olive font-bold';
+          } else if (pts > 0) {
+            btnClass = 'bg-goldMute text-card border-goldMute font-bold';
+          } else {
+            btnClass = 'bg-terracotta text-card border-terracotta font-bold';
+          }
+        } else if (answered) {
+          btnClass = 'bg-forest text-card border-forest font-bold';
+        } else if (partial) {
+          btnClass = 'bg-goldMute/25 text-forest border-goldMute font-semibold';
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="jumpToQuestion(${q.id})"
+            class="h-8 rounded-xl text-xs border transition flex items-center justify-center cursor-pointer tabular-nums ${btnClass}"
+            title="Завдання №${q.id}"
+          >
+            ${q.id}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questions-container');
+      if (!container) return;
+
+      const filteredTopics =
+        activeTopicFilter === 'all' ? TOPICS : TOPICS.filter((t) => t.id === activeTopicFilter);
+
+      let html = '';
+      filteredTopics.forEach((topic) => {
+        const topicQuestions = QUESTIONS.filter((q) => q.topicId === topic.id);
+        html += `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-1 border-b border-borderWarm">
+              <h2 class="text-base sm:text-lg font-extrabold text-forest">${topic.title}</h2>
+              <span class="text-xs font-semibold text-olive bg-olive/10 px-3 py-1 rounded-full">
+                Завдання ${topicQuestions[0].id}–${topicQuestions[topicQuestions.length - 1].id}
+              </span>
+            </div>
+            <div class="space-y-4">
+              ${topicQuestions.map((q) => renderQuestionCard(q)).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function renderQuestionCard(q) {
+      const maxPts = getMaxPoints(q);
+      const earnedPts = isSubmitted ? scoreQuestion(q) : null;
+
+      let statusBadge = '';
+      if (isSubmitted) {
+        if (earnedPts === maxPts) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-olive/15 text-olive border border-olive/30">Правильно · ${earnedPts}/${maxPts} б.</span>`;
+        } else if (earnedPts > 0) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-goldMute/15 text-goldMute border border-goldMute/30">Частково · ${earnedPts}/${maxPts} б.</span>`;
+        } else {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-terracotta/15 text-terracotta border border-terracotta/30">Помилка · 0/${maxPts} б.</span>`;
+        }
+      } else {
+        const typeLabel =
+          q.type === 'single'
+            ? '1 з 4 · 1 бал'
+            : q.type === 'matching'
+            ? 'Відповідність · 2 бали'
+            : q.type === 'sequence'
+            ? 'Послідовність · 1 бал'
+            : '3 з 7 · 2 бали';
+        statusBadge = `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-parchmentDark text-muted border border-borderWarm">${typeLabel}</span>`;
+      }
+
+      let bodyHtml = '';
+
+      if (q.type === 'single') {
+        const selected = userAnswers[q.id] || '';
+        bodyHtml = `
+          <div class="grid grid-cols-1 gap-2.5 mt-4">
+            ${q.options
+              .map((opt) => {
+                const isSelected = selected === opt.key;
+                let optClass =
+                  'bg-parchment/60 hover:bg-parchmentDark border-borderWarm text-ink';
+                let badgeClass = 'bg-card text-forest border-borderWarm';
+
+                if (isSubmitted) {
+                  if (opt.key === q.correct) {
+                    optClass = 'bg-olive/15 border-olive text-forest font-semibold';
+                    badgeClass = 'bg-olive text-card border-olive';
+                  } else if (isSelected && opt.key !== q.correct) {
+                    optClass = 'bg-terracotta/12 border-terracotta text-terracotta';
+                    badgeClass = 'bg-terracotta text-card border-terracotta';
+                  }
+                } else if (isSelected) {
+                  optClass = 'bg-olive/12 border-olive text-forest font-semibold';
+                  badgeClass = 'bg-forest text-card border-forest';
+                }
+
+                return `
+                  <button
+                    type="button"
+                    ${isSubmitted ? 'disabled' : ''}
+                    onclick="selectSingle(${q.id}, '${opt.key}')"
+                    class="w-full text-left p-3 sm:p-3.5 rounded-2xl border transition flex items-start gap-3 cursor-pointer disabled:cursor-default ${optClass}"
+                  >
+                    <span class="w-7 h-7 rounded-xl border flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeClass}">
+                      ${opt.key}
+                    </span>
+                    <span class="text-sm leading-relaxed">${escapeHtml(opt.label)}</span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      if (q.type === 'multi3') {
+        const selectedArr = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : [];
+        bodyHtml = `
+          <div class="mt-3 mb-2 text-xs font-semibold text-olive">
+            Обрано варіантів: <span class="font-extrabold">${selectedArr.length} / 3</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            ${q.options
+              .map((opt) => {
+                const isSelected = selectedArr.includes(opt.key);
+                const isCorrectOpt = q.correct.includes(opt.key);
+                let optClass = 'bg-parchment/60 hover:bg-parchmentDark border-borderWarm text-ink';
+                let badgeClass = 'bg-card text-forest border-borderWarm';
+
+                if (isSubmitted) {
+                  if (isCorrectOpt && isSelected) {
+                    optClass = 'bg-olive/15 border-olive text-forest font-semibold';
+                    badgeClass = 'bg-olive text-card border-olive';
+                  } else if (isCorrectOpt && !isSelected) {
+                    optClass = 'bg-olive/8 border-olive/50 border-dashed text-forest';
+                    badgeClass = 'bg-olive/20 text-forest border-olive';
+                  } else if (!isCorrectOpt && isSelected) {
+                    optClass = 'bg-terracotta/12 border-terracotta text-terracotta';
+                    badgeClass = 'bg-terracotta text-card border-terracotta';
+                  }
+                } else if (isSelected) {
+                  optClass = 'bg-olive/12 border-olive text-forest font-semibold';
+                  badgeClass = 'bg-forest text-card border-forest';
+                }
+
+                return `
+                  <button
+                    type="button"
+                    ${isSubmitted ? 'disabled' : ''}
+                    onclick="toggleMulti3(${q.id}, '${opt.key}')"
+                    class="w-full text-left p-3 rounded-2xl border transition flex items-start gap-3 cursor-pointer disabled:cursor-default ${optClass}"
+                  >
+                    <span class="w-7 h-7 rounded-xl border flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 ${badgeClass}">
+                      ${opt.key}
+                    </span>
+                    <span class="text-sm leading-relaxed">${escapeHtml(opt.label)}</span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        `;
+      }
+
+      if (q.type === 'matching') {
+        const currentMap = userAnswers[q.id] || {};
+        const letters = ['А', 'Б', 'В', 'Г', 'Д'];
+        bodyHtml = `
+          <div class="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-muted">Позиції (1–4)</div>
+              ${q.left
+                .map(
+                  (item) => `
+                <div class="p-3 rounded-2xl bg-parchment/70 border border-borderWarm flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-lg bg-forest text-card text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                    ${item.key}
+                  </span>
+                  <span class="text-sm leading-snug text-ink">${escapeHtml(item.label)}</span>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-muted">Варіанти (А–Д)</div>
+              ${q.right
+                .map(
+                  (item) => `
+                <div class="p-3 rounded-2xl bg-parchment/40 border border-borderWarm flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-lg bg-parchmentDark text-forest border border-borderWarm text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                    ${item.key}
+                  </span>
+                  <span class="text-sm leading-snug text-ink">${escapeHtml(item.label)}</span>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="mt-4 p-3.5 rounded-2xl bg-parchmentDark/60 border border-borderWarm overflow-x-auto">
+            <div class="text-xs font-bold text-forest mb-2.5">Оберіть відповідність у таблиці:</div>
+            <table class="w-full min-w-[320px] text-center border-collapse">
+              <thead>
+                <tr>
+                  <th class="p-1.5 text-xs font-bold text-muted text-left">№</th>
+                  ${letters.map((l) => `<th class="p-1.5 text-xs font-extrabold text-forest">${l}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${['1', '2', '3', '4']
+                  .map((num) => {
+                    const chosen = currentMap[num] || '';
+                    const rightLetter = q.correct[num];
+                    return `
+                      <tr class="border-t border-borderWarm/70">
+                        <td class="p-2 text-left text-xs font-extrabold text-forest">${num}</td>
+                        ${letters
+                          .map((l) => {
+                            const isChecked = chosen === l;
+                            let cellStyle =
+                              'bg-card hover:bg-parchmentDark text-forest border-borderWarm';
+                            if (isSubmitted) {
+                              if (l === rightLetter) {
+                                cellStyle = 'bg-olive text-card border-olive font-bold';
+                              } else if (isChecked && l !== rightLetter) {
+                                cellStyle = 'bg-terracotta text-card border-terracotta font-bold';
+                              }
+                            } else if (isChecked) {
+                              cellStyle = 'bg-forest text-card border-forest font-bold';
+                            }
+
+                            return `
+                              <td class="p-1.5">
+                                <button
+                                  type="button"
+                                  ${isSubmitted ? 'disabled' : ''}
+                                  onclick="selectMatching(${q.id}, '${num}', '${l}')"
+                                  class="w-8 h-8 rounded-xl border text-xs transition cursor-pointer disabled:cursor-default ${cellStyle}"
+                                >
+                                  ${l}
+                                </button>
+                              </td>
+                            `;
+                          })
+                          .join('')}
+                      </tr>
+                    `;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (q.type === 'sequence') {
+        const currentSeq = Array.isArray(userAnswers[q.id]) ? userAnswers[q.id] : ['', '', '', ''];
+        const letters = ['А', 'Б', 'В', 'Г'];
+        bodyHtml = `
+          <div class="mt-4 space-y-2.5">
+            ${q.items
+              .map(
+                (item) => `
+              <div class="p-3 rounded-2xl bg-parchment/70 border border-borderWarm flex items-start gap-3">
+                <span class="w-7 h-7 rounded-xl bg-parchmentDark text-forest border border-borderWarm text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                  ${item.key}
+                </span>
+                <span class="text-sm leading-relaxed text-ink">${escapeHtml(item.label)}</span>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div class="mt-4 p-3.5 rounded-2xl bg-parchmentDark/60 border border-borderWarm">
+            <div class="text-xs font-bold text-forest mb-2.5">
+              Розташуйте події від найранішої (1) до найпізнішої (4):
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${[0, 1, 2, 3]
+                .map((posIdx) => {
+                  const chosen = currentSeq[posIdx] || '';
+                  const correctAtPos = q.correct[posIdx];
+                  let selectBorder = 'border-borderWarm bg-card text-forest';
+                  if (isSubmitted) {
+                    selectBorder =
+                      chosen === correctAtPos
+                        ? 'border-olive bg-olive/15 text-forest'
+                        : 'border-terracotta bg-terracotta/15 text-terracotta';
+                  }
+
+                  return `
+                    <div class="flex flex-col gap-1">
+                      <label class="text-[11px] font-bold text-muted">Подія №${posIdx + 1}</label>
+                      <select
+                        ${isSubmitted ? 'disabled' : ''}
+                        onchange="selectSequence(${q.id}, ${posIdx}, this.value)"
+                        class="p-2.5 rounded-xl border text-xs font-bold focus:outline-none focus:border-olive ${selectBorder}"
+                      >
+                        <option value="">— Оберіть —</option>
+                        ${letters
+                          .map(
+                            (l) =>
+                              `<option value="${l}" ${chosen === l ? 'selected' : ''}>Варіант ${l}</option>`
+                          )
+                          .join('')}
+                      </select>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      let reviewHtml = '';
+      if (isSubmitted) {
+        const correctSummary =
+          q.type === 'single'
+            ? q.correct
+            : q.type === 'multi3'
+            ? q.correct.join(', ')
+            : q.type === 'sequence'
+            ? q.correct.join(' → ')
+            : Object.entries(q.correct)
+                .map(([k, v]) => `${k}-${v}`)
+                .join(', ');
+
+        reviewHtml = `
+          <div class="mt-4 p-4 rounded-2xl bg-parchment border border-borderWarm space-y-1.5">
+            <div class="text-xs font-extrabold text-forest">
+              Правильна відповідь: <span class="text-olive">${escapeHtml(correctSummary)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">${escapeHtml(q.explanation)}</p>
+          </div>
+        `;
+      }
+
+      const visualHtml = q.visualKey ? getVisualHtml(q.visualKey) : '';
+
+      return `
+        <article id="question-card-${q.id}" class="rounded-3xl bg-card border border-borderWarm p-5 sm:p-6 shadow-soft transition">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3 py-1 rounded-xl bg-forest text-card text-xs font-extrabold tabular-nums">
+              Завдання №${q.id}
+            </span>
+            ${statusBadge}
+          </div>
+
+          <p class="mt-3.5 text-sm sm:text-base font-semibold text-ink leading-relaxed">
+            ${escapeHtml(q.text)}
+          </p>
+
+          ${visualHtml}
+          ${bodyHtml}
+          ${reviewHtml}
+        </article>
+      `;
+    }
+
+    function selectSingle(qId, key) {
+      if (isSubmitted) return;
+      userAnswers[qId] = key;
+      refreshAfterAnswer(qId);
+    }
+
+    function toggleMulti3(qId, key) {
+      if (isSubmitted) return;
+      const current = Array.isArray(userAnswers[qId]) ? [...userAnswers[qId]] : [];
+      const idx = current.indexOf(key);
+      if (idx > -1) {
+        current.splice(idx, 1);
+      } else {
+        if (current.length >= 3) {
+          showNotice('У цьому завданні потрібно обрати рівно 3 варіанти. Зніміть один із обраних, щоб замінити його.', 'warn');
+          return;
+        }
+        current.push(key);
+        current.sort();
+      }
+      userAnswers[qId] = current;
+      refreshAfterAnswer(qId);
+    }
+
+    function selectMatching(qId, leftKey, rightKey) {
+      if (isSubmitted) return;
+      const current = { ...(userAnswers[qId] || {}) };
+      current[leftKey] = rightKey;
+      userAnswers[qId] = current;
+      refreshAfterAnswer(qId);
+    }
+
+    function selectSequence(qId, posIdx, letter) {
+      if (isSubmitted) return;
+      const current = Array.isArray(userAnswers[qId]) ? [...userAnswers[qId]] : ['', '', '', ''];
+      if (letter) {
+        for (let i = 0; i < 4; i++) {
+          if (i !== posIdx && current[i] === letter) {
+            current[i] = '';
+          }
+        }
+      }
+      current[posIdx] = letter;
+      userAnswers[qId] = current;
+      refreshAfterAnswer(qId);
+    }
+
+    function refreshAfterAnswer(qId) {
+      updateProgress();
+      renderTopicTabs();
+      renderNavigator();
+      const card = document.getElementById(`question-card-${qId}`);
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (card && q) {
+        card.outerHTML = renderQuestionCard(q);
+      }
+    }
+
+    function updateProgress() {
+      const doneCount = QUESTIONS.filter((q) => isQuestionAnswered(q)).length;
+      const pct = Math.round((doneCount / QUESTIONS.length) * 100);
+      const bar = document.getElementById('progress-bar');
+      const text = document.getElementById('progress-text');
+      const bottomText = document.getElementById('bottom-status-text');
+
+      if (bar) bar.style.width = `${pct}%`;
+      if (text) text.textContent = `Виконано: ${doneCount} / 50`;
+      if (bottomText && !isSubmitted) {
+        bottomText.textContent =
+          doneCount === 50
+            ? 'Усі 50 завдань виконано! Натисніть кнопку праворуч, щоб побачити детальний аналіз.'
+            : `Заповнено ${doneCount} із 50 завдань. Залишилося виконати: ${50 - doneCount}.`;
+      }
+    }
+
+    function setTopicFilter(topicId) {
+      activeTopicFilter = topicId;
+      renderTopicTabs();
+      renderQuestions();
+    }
+
+    function jumpToQuestion(qId) {
+      const q = QUESTIONS.find((item) => item.id === qId);
+      if (!q) return;
+      if (activeTopicFilter !== 'all' && activeTopicFilter !== q.topicId) {
+        activeTopicFilter = 'all';
+        renderTopicTabs();
+        renderQuestions();
+      }
+      const el = document.getElementById(`question-card-${qId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function resetAllAnswers() {
+      Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+      isSubmitted = false;
+      const resultsEl = document.getElementById('results-section');
+      if (resultsEl) {
+        resultsEl.classList.add('hidden');
+        resultsEl.innerHTML = '';
+      }
+      hideNotice();
+      resetTimer();
+      startTimer();
+      updateProgress();
+      renderTopicTabs();
+      renderNavigator();
+      renderQuestions();
+      showNotice('Усі відповіді очищено. Можна проходити зріз заново.', 'info');
+    }
+
+    function estimateNmtScore(rawScore, maxScore) {
+      if (rawScore <= 0) return 100;
+      const ratio = rawScore / maxScore;
+      return Math.min(200, Math.round(100 + ratio * 100));
+    }
+
+    function submitDiagnostic(autoByTimer = false) {
+      const unansweredCount = QUESTIONS.filter((q) => !isQuestionAnswered(q)).length;
+      if (!autoByTimer && unansweredCount > 0 && !isSubmitted) {
+        showNotice(
+          `Увага: незаповнених завдань — ${unansweredCount}. Нижче сформовано аналіз за поточними відповідями; ви можете переглянути розбір кожного питання.`,
+          'warn'
+        );
+      }
+
+      isSubmitted = true;
+      clearInterval(timerInterval);
+
+      const totalMax = QUESTIONS.reduce((acc, q) => acc + getMaxPoints(q), 0);
+      const totalScore = QUESTIONS.reduce((acc, q) => acc + scoreQuestion(q), 0);
+      const nmtApprox = estimateNmtScore(totalScore, totalMax);
+      const accuracyPct = Math.round((totalScore / totalMax) * 100);
+
+      const topicStats = TOPICS.map((t) => {
+        const tQuestions = QUESTIONS.filter((q) => q.topicId === t.id);
+        const max = tQuestions.reduce((s, q) => s + getMaxPoints(q), 0);
+        const earned = tQuestions.reduce((s, q) => s + scoreQuestion(q), 0);
+        const pct = max > 0 ? Math.round((earned / max) * 100) : 0;
+        const weakTips = [
+          ...new Set(
+            tQuestions
+              .filter((q) => scoreQuestion(q) < getMaxPoints(q))
+              .map((q) => q.repeatTip)
+          ),
+        ];
+        return { ...t, earned, max, pct, weakTips };
+      });
+
+      const skillGroups = [
+        { label: 'Робота з історичними джерелами (цитати)', filter: (q) => q.skill === 'Цитати' },
+        { label: 'Дати та хронологічна послідовність', filter: (q) => q.skill === 'Дати' || q.skill === 'Послідовність' },
+        { label: 'Візуалка (гривна, монета Володимира, марка)', filter: (q) => q.skill.startsWith('Візуалка') },
+        { label: 'Персоналії та історичні поняття', filter: (q) => q.skill === 'Персоналії' || q.skill === 'Поняття' },
+        { label: 'Причинно-наслідкові звʼязки та події', filter: (q) => q.skill === 'Історичні події' },
+        { label: 'Складні формати НМТ (відповідність і 3 з 7)', filter: (q) => q.type === 'matching' || q.type === 'multi3' },
+      ];
+
+      const typeStats = skillGroups.map((sg) => {
+        const list = QUESTIONS.filter(sg.filter);
+        const max = list.reduce((s, q) => s + getMaxPoints(q), 0);
+        const earned = list.reduce((s, q) => s + scoreQuestion(q), 0);
+        const pct = max > 0 ? Math.round((earned / max) * 100) : 0;
+        return { label: sg.label, earned, max, pct };
+      });
+
+      const weakTopics = topicStats.filter((ts) => ts.pct < 70);
+      const strongTopics = topicStats.filter((ts) => ts.pct >= 70);
+
+      const resultsEl = document.getElementById('results-section');
+      if (resultsEl) {
+        resultsEl.innerHTML = `
+          <div class="rounded-3xl bg-card border-2 border-olive/40 p-5 sm:p-7 shadow-soft space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-borderWarm pb-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-olive">Аналітичний звіт @hist.viktoria</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-forest mt-1">
+                  Результати діагностичного зрізу знань${studentName ? ` · ${escapeHtml(studentName)}` : ''}
+                </h2>
+                <p class="text-xs sm:text-sm text-muted mt-1">
+                  Детальна розбивка по 5 темах і форматах завдань НМТ з рекомендаціями, що повторити.
+                </p>
+              </div>
+
+              <div class="flex items-center gap-3 shrink-0">
+                <div class="px-4 py-3 rounded-2xl bg-parchment border border-borderWarm text-center">
+                  <div class="text-[11px] font-bold uppercase text-muted">Тестові бали</div>
+                  <div class="text-2xl font-extrabold text-forest tabular-nums">${totalScore} <span class="text-sm font-semibold text-muted">/ ${totalMax}</span></div>
+                </div>
+                <div class="px-4 py-3 rounded-2xl bg-forest text-card text-center shadow-sm">
+                  <div class="text-[11px] font-bold uppercase text-parchment/80">Орієнт. НМТ</div>
+                  <div class="text-2xl font-extrabold tabular-nums">${nmtApprox}</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-forest mb-3">
+                1. Успішність за темами (загальна точність: ${accuracyPct}%)
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                ${topicStats
+                  .map((ts) => {
+                    const barColor =
+                      ts.pct >= 75 ? 'bg-olive' : ts.pct >= 50 ? 'bg-goldMute' : 'bg-terracotta';
+                    return `
+                      <div class="p-4 rounded-2xl bg-parchment/70 border border-borderWarm flex flex-col justify-between gap-3">
+                        <div>
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-forest">${escapeHtml(ts.short)}</span>
+                            <span class="text-xs font-extrabold tabular-nums text-forest">${ts.earned}/${ts.max} (${ts.pct}%)</span>
+                          </div>
+                          <div class="text-xs text-muted mt-0.5">${escapeHtml(ts.title)}</div>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-parchmentDark overflow-hidden">
+                          <div class="h-full ${barColor} rounded-full" style="width: ${ts.pct}%;"></div>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-forest mb-3">
+                2. Як учень справляється з різними форматами НМТ
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${typeStats
+                  .map(
+                    (st) => `
+                  <div class="p-3.5 rounded-2xl bg-parchment/50 border border-borderWarm flex items-center justify-between gap-3">
+                    <span class="text-xs sm:text-sm font-semibold text-ink">${escapeHtml(st.label)}</span>
+                    <span class="px-3 py-1 rounded-xl bg-card border border-borderWarm text-xs font-extrabold text-forest tabular-nums shrink-0">
+                      ${st.earned} / ${st.max} (${st.pct}%)
+                    </span>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-parchmentDark/70 border border-borderWarm p-4 sm:p-5 space-y-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-terracotta">
+                3. Що варто повторити та відпрацювати
+              </h3>
+
+              ${
+                weakTopics.length > 0
+                  ? weakTopics
+                      .map(
+                        (wt) => `
+                    <div class="p-3.5 rounded-2xl bg-card border border-borderWarm space-y-1.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-sm font-bold text-forest">${escapeHtml(wt.title)}</span>
+                        <span class="text-xs font-bold text-terracotta">${wt.pct}%</span>
+                      </div>
+                      <ul class="list-disc list-inside text-xs sm:text-sm text-muted space-y-1">
+                        ${wt.weakTips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}
+                      </ul>
+                    </div>
+                  `
+                      )
+                      .join('')
+                  : `
+                    <p class="text-sm text-forest font-medium">
+                      Усі 5 тем виконано на високому рівні (70%+). Фокусуйтеся на деталях, датах, уривках джерел та тренуванні швидкості.
+                    </p>
+                  `
+              }
+
+              ${
+                strongTopics.length > 0
+                  ? `
+                    <div class="text-xs text-muted pt-1">
+                      <strong class="text-forest">Впевнено засвоєні теми:</strong>
+                      ${strongTopics.map((s) => `${escapeHtml(s.short)} (${s.pct}%)`).join(', ')}.
+                    </div>
+                  `
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+        resultsEl.classList.remove('hidden');
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      renderNavigator();
+      renderQuestions();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Ініціалізація при завантаженні сторінки (таймер не стартує до натискання «Розпочати зріз знань»)
+    window.onload = function () {
+      updateTimerDisplay();
+    };
+  </script>
+</body>
+</html>
